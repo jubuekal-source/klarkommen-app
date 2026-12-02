@@ -154,6 +154,7 @@ svg.i.f{fill:currentColor;stroke:none}
 .segs a::after{content:"";position:absolute;inset:-10px 0}
 .segs a.r{background:var(--brand-ok-dark)}
 .segs a.cur{background:var(--brand-accent)}
+.segs a.g{margin-left:-3px}   /* v1.3.53: kleinere Lücke innerhalb einer gruppe */
 
 /* ===== Kapitelseite – spec/01 §C.4 ===== */
 .khead{position:relative;isolation:isolate;overflow:hidden;min-height:min(92vw,520px);display:flex;align-items:flex-end}
@@ -181,6 +182,16 @@ svg.i.f{fill:currentColor;stroke:none}
 .etappe .tt{font-family:var(--brand-font-head);font-weight:700;font-size:1.06rem;line-height:1.28;margin-top:2px}
 .etappe .ok{color:var(--brand-ok);display:flex}
 .etappe .chev{color:var(--brand-muted)}
+/* v1.3.53: Slides mit Feld "gruppe" eingerückt (Gliederung), kein Rund-Icon, kleinere Schrift */
+.etappe.sub{margin:0 0 4px 62px}
+.etappe.sub a{gap:10px;padding:8px 12px 8px 12px;border-left:2px solid var(--brand-line-2);border-radius:0 12px 12px 0}
+.etappe.sub.r a{border-left-color:rgba(125,211,192,.45)}
+.etappe.sub.next a{border-left-color:var(--brand-accent)}
+.etappe.sub .rb{display:none}
+.etappe.sub .tt{font-size:.94rem;margin-top:0}
+.etappe.sub.next .tt{color:var(--brand-accent-soft)}
+.etappe.sub .ic{width:28px;height:28px;border:0;background:none;box-shadow:none}
+.etappe.sub .ic img.rbi{width:22px;height:22px}
 
 /* ===== Slide – spec/01 §C.5 ===== */
 .shead{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:16/8;max-height:52vh;width:100%}
@@ -195,6 +206,7 @@ svg.i.f{fill:currentColor;stroke:none}
 .etappe.r .ic.img{background:#163834}
 .etappe.next .ic.img{background:var(--brand-card);border-color:var(--brand-accent)}
 .etappe .ic img.rbi{width:36px;height:36px;display:block}
+.etappe.sub .ic.img,.etappe.sub.r .ic.img,.etappe.sub.next .ic.img{background:none;border:0;box-shadow:none}
 .slide h1{font-size:clamp(1.7rem,7.4vw,2.5rem);letter-spacing:-.03em;margin-bottom:18px}
 .bl h2{font-size:1.32rem;margin:30px 0 10px}
 .bl>p{margin:0 0 1.05em}
@@ -340,6 +352,25 @@ input[type=range].seek::-moz-range-thumb{width:18px;height:18px;border-radius:50
 .weiter.end .go{background:var(--brand-ok)}
 .zurueck{display:flex;align-items:center;gap:8px;color:var(--brand-text-2);text-decoration:none;font-size:.92rem;padding:12px 0;min-height:44px}
 .zurueck svg.i{width:18px;height:18px}
+.slide .zurueck{justify-content:center;font-size:.84rem;min-height:40px}
+/* v1.3.53 Block A: Weiter = Sprungbrett (ohne Kartenfläche), Wischen mit Mitziehen */
+.sprung{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;margin:46px 0 6px;padding:10px 12px 6px;color:var(--brand-text);text-decoration:none;-webkit-tap-highlight-color:transparent}
+.sprung .spi{display:block;line-height:0;margin-bottom:6px}
+.sprung .spi img.rbi{width:40px;height:40px;display:block}
+.sprung .spi svg.i{width:40px;height:40px;stroke-width:1.5;color:var(--brand-accent-soft)}
+.sprung .l{font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--brand-accent-soft)}
+.sprung .n{font-family:var(--brand-font-head);font-weight:700;font-size:1.3rem;line-height:1.3;max-width:26em}
+.sprung .pf{display:inline-flex;margin-top:10px;color:var(--brand-accent);animation:sprungpf 1.6s var(--ease) infinite}
+.sprung .pf svg.i{width:26px;height:26px;stroke-width:2}
+.sprung .wh2{font-size:.78rem;color:var(--brand-text-2);margin-top:2px}
+.sprung:active .n{color:var(--brand-accent-soft)}
+@media (hover:hover) and (pointer:fine){.sprung .wh2{display:none}}
+@keyframes sprungpf{0%,100%{transform:translateX(-4px)}50%{transform:translateX(6px)}}
+.slide{touch-action:pan-y pinch-zoom}
+.slide.in-r{animation:slideInR .28s var(--ease) backwards}
+.slide.in-l{animation:slideInL .28s var(--ease) backwards}
+@keyframes slideInR{from{transform:translateX(32%);opacity:0}to{transform:none;opacity:1}}
+@keyframes slideInL{from{transform:translateX(-32%);opacity:0}to{transform:none;opacity:1}}
 .btn.sek{margin:6px 0 4px}
 /* v1.3.9: Gesamtfortschritt (Start) + Kapitel-Reset-Link */
 .prog{margin:16px 0 4px}
@@ -781,6 +812,17 @@ details.acc.anl .acb .btn{margin:4px 0 10px}
 .gs-done .btn{margin-top:10px;min-height:44px;padding:8px 16px}
 .gs-item{padding:10px 0;border-bottom:1px solid var(--brand-line)} .gs-item p{margin:4px 0} .gs-item small{color:var(--brand-text-2)}
 details.acc.gs-acc{margin:12px 0;background:var(--brand-card)}
+.gs-link{display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:10px 2px;min-height:44px;color:var(--brand-accent-soft);font:inherit;font-weight:600;font-size:.95rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.gs-link svg.i{width:18px;height:18px}
+.gs-detl{margin:6px 0 2px}
+.gs-beisatz{margin:10px 0 12px}
+.gs-acts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 6px}
+.gs-acts .btn{min-height:44px;padding:8px 14px;flex:1 1 auto;justify-content:center}
+.gs-dt{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gs-kal{border-top:1px solid var(--brand-line);margin-top:10px;padding-top:10px}
+.gs-kal .btn{margin-bottom:4px}
+.fld select{width:100%;min-height:50px;padding:12px 14px;border-radius:12px;border:1px solid var(--brand-line-2);background:var(--brand-input);color:var(--brand-text);font-size:16px;outline:none}
+.fld select:focus{border-color:var(--brand-accent);box-shadow:0 0 0 3px var(--brand-accent-glow)}
 .bl ol.gs-gb,.bl .gs-gb>li{padding-left:0;margin-left:0}.bl .gs-gb>li::before,.bl .gs-gb>li::marker{content:none}
 </style>
 </head>
@@ -823,7 +865,7 @@ details.acc.gs-acc{margin:12px 0;background:var(--brand-card)}
 /* ================================================================
    1. Konstanten, Icons
    ================================================================ */
-const APP_VERSION = '1.3.52';            /* spec/01 – bei jedem Update hochzählen (auch VERSION in sw.js) */
+const APP_VERSION = '1.3.54';            /* spec/01 – bei jedem Update hochzählen (auch VERSION in sw.js) */
 const LS_KEY = 'klarkommen_daten';       /* Skill §2.4: Namensraum ohne Jahreszahl */
 const IDB_NAME = 'klarkommen', IDB_STORE = 'bilder';
 const MEDIEN_CACHE = 'kk-medien-r5';   /* muss zu MEDIEN in sw.js passen */
@@ -837,12 +879,18 @@ const RUBRIK = {                         /* spec/00 §2.2 Reihenfolge Einstieg �
   abschluss:{label:'Ausblick', icon:'compass'},     /* v1.3.52: k06 – „Und danach?“ */
   quellen:{label:'Quellen & Hintergrund', icon:'book'}
 };
-const RUBRIK_BILD = ['einstieg','brainfact','mindhack','mission','quellen'];   /* v1.3.3: goldene Illustrationen, brand/rubrik/ */
+const RUBRIK_BILD = ['einstieg','brainfact','mindhack','mission','abschluss','quellen'];   /* v1.3.3: goldene Illustrationen, brand/rubrik/ */
 function rubIcon(key, px){
   const rb = RUBRIK[key];
   const bk = (rb && rb.bild) || key;
   if(rb && RUBRIK_BILD.includes(bk)) return `<img class="rbi" src="brand/rubrik/rubrik-${bk}.webp" width="${px}" height="${px}" alt="" decoding="async">`;
   return ic(rb ? rb.icon : 'chev');
+}
+/* v1.3.53: Slide-Feld "icon" überschreibt das Rubrik-Icon (z. B. k06 Einstieg: "klemmbrett" → brand/rubrik/rubrik-klemmbrett.webp); überall statt rubIcon(s.rubrik,…) nutzen */
+const SLIDE_ICON = ['klemmbrett'];
+function slideIcon(s, px){
+  if(s && s.icon && SLIDE_ICON.includes(s.icon)) return `<img class="rbi" src="brand/rubrik/rubrik-${s.icon}.webp" width="${px}" height="${px}" alt="" decoding="async">`;
+  return rubIcon(s && s.rubrik, px);
 }
 /* v1.3.10: Zwischenüberschrift-Icons (Akkordeon-Feld "icon"), goldene WebP 56 px für 28 px Anzeige */
 const ZW_ICON = {kette:'brand/icons/zw-kettenglied.webp', anker:'brand/icons/zw-anker.webp', wegweiser:'brand/icons/zw-wegweiser.webp', buch:'brand/icons/zw-buch.webp'};
@@ -1084,6 +1132,7 @@ function parentOf(r){
     default: return null;
   }
 }
+let navDir = null;   /* v1.3.53: 'r' = neues Slide gleitet von rechts ein, 'l' = von links (nur nach Wischen) */
 let curRoute = {name:'start'}, prevHash = null, lastStartScroll = 0;
 let routeFrom = {name:'start'}, tbFokus = null, tbVonUebersicht = false;   /* spec/07 T6: Rückkehr zur Herkunftskategorie */
 async function route(){
@@ -1226,13 +1275,15 @@ async function renderKapitel(app, r){
   const label = f.r===f.n && f.n ? 'Noch einmal ansehen' : ((f.r>0||last) ? 'Weiter, wo du warst' : 'Los geht’s');
   let html = `<div class="view">${bar(`<b>${eyebrow}</b> · ${esc(k.titel)}`)}${head}<div class="wrap">`;
   if(I.beispiel) html += `<div class="beispiel">${ic('info')}<span>Beispielinhalt – die echten Texte folgen.</span></div>`;
-  html += `<div class="kmeta"><span>${ic('layers')} ${S.length} Etappen</span><span>${ic('check')} ${f.r} gelesen</span></div>`;
+  html += `<div class="kmeta"><span>${ic('layers')} ${S.length} Teile</span><span>${ic('check')} ${f.r} gelesen</span></div>`;
   if(ziel) html += `<a class="btn block pulse" href="#/k/${kapRouteId(k)}/${encodeURIComponent((f.r===f.n&&f.n?S[0]:ziel).id)}">${label} ${ic('right')}</a>`;
   html += `<ol class="etappen">`;
   for(const s of S){
     const rd = !!D.gelesen[sKey(k,s)]; const nx = !rd && ziel && s.id===ziel.id;
     const rb = RUBRIK[s.rubrik] || {label:s.rubrik, icon:'chev'};
-    html += `<li class="etappe${rd?' r':''}${nx?' next':''}"><a href="#/k/${kapRouteId(k)}/${encodeURIComponent(s.id)}"><span class="ic${RUBRIK_BILD.includes(s.rubrik)?' img':''}">${rubIcon(s.rubrik,36)}</span><span class="txt"><span class="rb">${esc(rb.label)}</span><div class="tt">${esc(s.titel)}</div></span>${rd?`<span class="ok" aria-label="gelesen">${ic('check')}</span>`:`<span class="chev">${ic('chev')}</span>`}</a></li>`;
+    const sub = !!s.gruppe;   /* v1.3.53: Feld "gruppe" = eingerückt unter dem Eltern-Slide; ohne Rund-Icon, nur Mission behält ein kleines Icon */
+    const icon = sub ? (s.rubrik==='mission' ? `<span class="ic img">${slideIcon(s,22)}</span>` : '') : `<span class="ic${(s.icon||RUBRIK_BILD.includes(s.rubrik))?' img':''}">${slideIcon(s,36)}</span>`;
+    html += `<li class="etappe${sub?' sub':''}${rd?' r':''}${nx?' next':''}"><a href="#/k/${kapRouteId(k)}/${encodeURIComponent(s.id)}">${icon}<span class="txt"><span class="rb">${esc(rb.label)}</span><div class="tt">${esc(s.titel)}</div></span>${rd?`<span class="ok" aria-label="gelesen">${ic('check')}</span>`:`<span class="chev">${ic('chev')}</span>`}</a></li>`;
   }
   html += `</ol>`;
   if(f.r>0 || D.letzte[k.id] || Object.keys(D.checks).some(x=>x.startsWith(k.id+'/'))) html += `<p class="kreset"><button type="button" data-act="kap-reset" data-kap="${k.id}">Fortschritt dieses Kapitels zurücksetzen</button></p>`;
@@ -1302,14 +1353,15 @@ function blocks(arr, ctx){
    ================================================================ */
 const GS_KEY = 'kk_glaubenssaetze_v1', GS_AKTIV = 'kk_glaubenssatz_aktiv', GS_STATI = ['Aufgespürt','In Arbeit','Umgeschrieben'];
 const GS_K = '#/k/06';
-let GS_BL = {}, gsUi = {waehlen:false, eigen:false}, gsEntwurf = {}, gsT = null;
+let GS_BL = {}, gsUi = {waehlen:false, eigen:false, anpassen:false, neu:false, exEdit:null, kal:null, aendern:null, auswahl:null}, gsEntwurf = {}, gsT = null;
 function gsHeute(){ const d = new Date(), z = n=>String(n).padStart(2,'0'); return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`; }
 function gsDat(iso){ const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso||''); return m ? `${m[3]}.${m[2]}.` : ''; }
 function gsRoh(){ try{ const a = JSON.parse(lsGet(GS_KEY)||'[]'); return Array.isArray(a) ? a : []; }catch(e){ return []; } }
 function gsSpeichere(a){ lsSet(GS_KEY, JSON.stringify(a)); }
 function gsAktivId(){ return lsGet(GS_AKTIV) || ''; }
 function gsAktiv(){ const id = gsAktivId(); return id ? (gsRoh().find(e=>e && e.id===id && typeof e.satz==='string') || null) : null; }
-function gsAendere(fn){ const id = gsAktivId(), a = gsRoh(), e = a.find(x=>x && x.id===id); if(!e) return null; fn(e); e.geaendert = gsHeute(); gsSpeichere(a); return e; }
+function gsAendere(fn){ const id = gsAktivId(), a = gsRoh(), e = a.find(x=>x && x.id===id); if(!e) return null; if(gsZahl(e.detektorWahr)===null && e.quelle!=='eigen' && gsZahl(e.wahr)!==null && !(Array.isArray(e.verlauf) && e.verlauf.length)) e.detektorWahr = gsZahl(e.wahr);   /* v1.3.53: Wert aus dem Detektor merken, bevor Kapitel 6 `wahr` überschreibt */
+  fn(e); e.geaendert = gsHeute(); gsSpeichere(a); return e; }
 function gsStatus(e){ const s = e.status==='Verwandelt' ? 'Umgeschrieben' : e.status; return GS_STATI.includes(s) ? s : GS_STATI[0]; }
 function gsZahl(v){ return (typeof v==='number' && isFinite(v)) ? Math.max(0, Math.min(10, Math.round(v))) : null; }
 function gsSortiert(){   /* wie „Meine Glaubenssätze“: nicht umgeschriebene zuerst, Gewichtung absteigend, neuere zuerst */
@@ -1327,6 +1379,58 @@ function gsVerlaufStart(e){   /* Tag 1 = verlauf[0], wird in Etappe 1 gesetzt; E
 }
 function gsOffen(e){ const x = (e.experimente||[]); for(let i=x.length-1;i>=0;i--) if(x[i] && !x[i].fertig) return x[i]; return null; }
 function gsLetzterNeu(e){ const v = e.verlauf||[]; for(let i=v.length-1;i>=0;i--) if(v[i] && gsZahl(v[i].neuWahr)!==null) return gsZahl(v[i].neuWahr); return gsZahl(e.neuWahr); }
+/* v1.3.53 (Block B2): Experimente – Ids, Termin, Kopieren/Teilen/Kalender */
+const gsIso = () => new Date().toISOString(), gsZ2 = n => String(n).padStart(2,'0');
+function gsNeueId(p){ return p + Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
+function gsExIds(){ const id = gsAktivId(); if(!id) return; const a = gsRoh(), e = a.find(x=>x && x.id===id); if(!e || !Array.isArray(e.experimente)) return; let ch = false;
+  e.experimente.forEach(x=>{ if(x && typeof x==='object' && !x.id){ x.id = gsNeueId('x'); ch = true; } }); if(ch) gsSpeichere(a); }   /* alte Einträge ohne id: lazy */
+function gsExOffene(e){ return (e.experimente||[]).filter(x=>x && typeof x==='object' && !x.fertig); }
+function gsExFertige(e){ return (e.experimente||[]).filter(x=>x && typeof x==='object' && x.fertig); }
+function gsExById(e,id){ return (e.experimente||[]).find(x=>x && x.id===id) || null; }
+function gsZiel(e){ if(gsUi.aendern){ const x = gsExById(e, gsUi.aendern); if(x) return x; } const o = gsExOffene(e); if(!o.length) return null; return o.find(x=>x.id===gsUi.auswahl) || o[o.length-1]; }
+function gsDet(e){ let d = gsZahl(e.detektorWahr); if(d===null && e.quelle!=='eigen' && !(Array.isArray(e.verlauf) && e.verlauf.length)) d = gsZahl(e.wahr); return d; }
+function gsExLabel(x){ const t = (x.plan || x.vorhersage || 'Experiment').trim(); return (t.length>56 ? t.slice(0,55)+'…' : t) + (x.datum ? ` (${gsDat(x.datum)})` : ''); }
+function gsTerminTeile(x){ const m = /^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?/.exec((x && x.termin) || ''); return m ? {d:`${m[1]}-${m[2]}-${m[3]}`, t:m[4] ? `${m[4]}:${m[5]}` : ''} : {d:'', t:''}; }
+function gsTerminText(x){ const p = gsTerminTeile(x); if(!p.d) return ''; const q = p.d.split('-'); return `${q[2]}.${q[1]}.${q[0]}${p.t ? `, ${p.t} Uhr` : ''}`; }
+function gsTerminDate(d, t){ const tt = /^\d{2}:\d{2}$/.test(t||'') ? t : '18:00'; let dt;
+  if(/^\d{4}-\d{2}-\d{2}$/.test(d||'')){ const p = d.split('-'); dt = new Date(+p[0], +p[1]-1, +p[2], +tt.slice(0,2), +tt.slice(3,5)); }
+  else { dt = new Date(); dt.setDate(dt.getDate()+1); dt.setHours(+tt.slice(0,2), +tt.slice(3,5), 0, 0); }   /* ohne Datum: morgen 18:00 */
+  return dt; }
+function gsIcsZeit(dt){ return `${dt.getFullYear()}${gsZ2(dt.getMonth()+1)}${gsZ2(dt.getDate())}T${gsZ2(dt.getHours())}${gsZ2(dt.getMinutes())}00`; }
+function gsExText(e, x){ const L = ['Mein Mini-Experiment (Klarkommen)', '', `Mein Satz: „${e.satz}“`];
+  if(x.vorhersage) L.push(`Vorhersage: ${x.vorhersage}${gsZahl(x.sicherheit)!==null ? ` (Sicherheit ${gsZahl(x.sicherheit)} von 10)` : ''}`);
+  if(x.plan) L.push(`Experiment: ${x.plan}`);
+  const tt = gsTerminText(x); if(tt) L.push(`Termin: ${tt}`);
+  return L.join('\n'); }
+function gsKalDaten(e, x, d, t){ const s0 = gsTerminDate(d, t), s1 = new Date(s0.getTime() + 30*60000);
+  const det = [x.plan ? `Experiment: ${x.plan}` : '', x.vorhersage ? `Vorhersage: ${x.vorhersage}` : '', `Mein Satz: „${e.satz}“`].filter(Boolean).join('\n');
+  return {a:gsIcsZeit(s0), b:gsIcsZeit(s1), titel:'Klarkommen: Mini-Experiment', det}; }
+function gsGoogleUrl(e, x, d, t){ const k = gsKalDaten(e, x, d, t);
+  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(k.titel) + '&dates=' + k.a + '/' + k.b + '&details=' + encodeURIComponent(k.det); }
+function gsIcsText(e, x, d, t){ const k = gsKalDaten(e, x, d, t), now = new Date();
+  const esc2 = v => String(v).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n');
+  const fold = l => { const o = []; while(l.length>60){ o.push(l.slice(0,60)); l = ' ' + l.slice(60); } o.push(l); return o.join('\r\n'); };
+  const stamp = `${now.getUTCFullYear()}${gsZ2(now.getUTCMonth()+1)}${gsZ2(now.getUTCDate())}T${gsZ2(now.getUTCHours())}${gsZ2(now.getUTCMinutes())}${gsZ2(now.getUTCSeconds())}Z`;
+  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Klarkommen//Experiment//DE','CALSCALE:GREGORIAN','BEGIN:VEVENT',`UID:${x.id}@klarkommen`,`DTSTAMP:${stamp}`,`DTSTART:${k.a}`,`DTEND:${k.b}`,fold('SUMMARY:'+esc2(k.titel)),fold('DESCRIPTION:'+esc2(k.det)),'END:VEVENT','END:VCALENDAR'].join('\r\n') + '\r\n'; }
+function gsIcsDatei(txt){ try{ const url = URL.createObjectURL(new Blob([txt], {type:'text/calendar;charset=utf-8'})), a = document.createElement('a'); a.href = url; a.download = 'klarkommen-experiment.ics';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(()=>URL.revokeObjectURL(url), 1500); toast('Kalendereintrag wird gespeichert. Öffne die Datei, um ihn zu übernehmen.'); }catch(err){ toast('Der Download hat nicht geklappt. Probier „Google Kalender“.'); } }
+function gsKopieren(text, rueckfall){   /* Muster aus experimente/glaubenssatz-detektor: kopieren() + teilen() */
+  const ok = () => toast(rueckfall ? 'Teilen geht hier nicht. Der Text liegt in der Zwischenablage.' : 'In die Zwischenablage kopiert.');
+  const alt = () => { try{ const t = document.createElement('textarea'); t.value = text; t.setAttribute('readonly',''); t.style.cssText = 'position:absolute;left:-9999px;top:0'; document.body.appendChild(t); t.select(); const r = document.execCommand('copy'); document.body.removeChild(t); r ? ok() : toast('Kopieren hat nicht geklappt.'); }catch(err){ toast('Kopieren hat nicht geklappt.'); } };
+  try{ if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, alt); else alt(); }catch(err){ alt(); } }
+function gsTeilen(text){ if(navigator.share){ try{ navigator.share({title:'Mein Experiment (Klarkommen)', text}).then(()=>toast('Geteilt.'), err=>{ if(err && err.name==='AbortError') return; gsKopieren(text, true); }); }catch(err){ gsKopieren(text, true); } } else gsKopieren(text, true); }
+function gsKalIn(el){ const box = el.closest('.gs-kal'); if(!box) return; const d = box.querySelector('[data-kf="d"]').value, t = box.querySelector('[data-kf="t"]').value, id = el.dataset.kal; let ee = null, xx = null;
+  gsAendere(e=>{ const x = gsExById(e, id); if(x){ x.termin = d ? d + (t ? 'T'+t : '') : ''; x.geaendert = gsIso(); ee = e; xx = x; } });
+  const l = box.querySelector('[data-kgl]'); if(l && ee) l.href = gsGoogleUrl(ee, xx, d, t); }
+function gsExForm(e){ const d = gsEntwurf, edit = !!gsUi.exEdit, hat = (e.experimente||[]).length > 0;
+  return `<div class="gs-box">${edit?`<span class="gs-lbl">Experiment bearbeiten</span>`:''}${gsTa('d','vorhersage',d.vorhersage,'Was sagt dein alter Satz voraus?','Wenn ich …, dann …')}${gsReg('d','sicherheit',d.sicherheit??null,'Wie sicher bist du dir?')}${gsTa('d','plan',d.plan,'Dein Mini-Experiment: Was machst du, wann und wo?','Am Donnerstag in der Mittagspause …')}
+    <div class="gs-dt"><label class="fld gs-fld"><span>Datum (optional)</span><input type="date" data-gin="terminD" data-art="d" value="${esc(d.terminD||'')}"></label><label class="fld gs-fld"><span>Uhrzeit (optional)</span><input type="time" data-gin="terminT" data-art="d" value="${esc(d.terminT||'')}"></label></div>
+    <button type="button" class="btn block" data-gsa="ex-plan">${ic('save')} Experiment festhalten</button>${(hat||edit)?`<button type="button" class="btn ghost block" data-gsa="ex-abbr">Abbrechen</button>`:''}</div>`; }
+function gsExKarte(e, x){ const tt = gsTerminText(x), p = gsTerminTeile(x), kal = gsUi.kal===x.id, id = esc(x.id);
+  return `<div class="gs-box gs-ex" data-ex="${id}"><span class="gs-lbl">Dein Experiment${x.datum?` · festgehalten am ${gsDat(x.datum)}`:''}</span>${x.plan?`<p><b>${esc(x.plan)}</b></p>`:''}${x.vorhersage?`<p class="gs-mini"><b>Vorhersage:</b> ${esc(x.vorhersage)}${gsZahl(x.sicherheit)!==null?` (Sicherheit ${gsZahl(x.sicherheit)} von 10)`:''}</p>`:''}${tt?`<p class="gs-mini">${ic('clock')} ${esc(tt)}</p>`:''}
+    <div class="gs-acts"><button type="button" class="btn sec" data-gsa="ex-kopieren" data-id="${id}">${ic('clip')} Kopieren</button><button type="button" class="btn sec" data-gsa="ex-teilen" data-id="${id}">${ic('share')} Teilen</button><button type="button" class="btn sec" data-gsa="ex-kal" data-id="${id}" aria-expanded="${kal}">${ic('clock')} In den Kalender</button><button type="button" class="btn sec" data-gsa="ex-edit" data-id="${id}">${ic('edit')} Bearbeiten</button></div>
+    ${kal?`<div class="gs-kal"><div class="gs-dt"><label class="fld gs-fld"><span>Datum (optional)</span><input type="date" data-kal="${id}" data-kf="d" value="${esc(p.d)}"></label><label class="fld gs-fld"><span>Uhrzeit (optional)</span><input type="time" data-kal="${id}" data-kf="t" value="${esc(p.t)}"></label></div><p class="gs-mini">Ohne Datum: morgen um 18:00 Uhr, 30 Minuten.</p><button type="button" class="btn block" data-gsa="ex-ics" data-id="${id}">${ic('dl')} Kalenderdatei (.ics) laden</button><a class="gs-link" data-kgl href="${esc(gsGoogleUrl(e, x, p.d, p.t))}" target="_blank" rel="noopener noreferrer">${ic('ext')} Google Kalender</a></div>`:''}
+    <p class="gs-mini">${ic('info')} Die Auswertung machst du unten bei Schritt 4.</p></div>`; }
 /* Bausteine */
 const gsQ = t => `„${esc(t)}“`;
 function gsTa(art, feld, wert, label, ph, extra){ return `<label class="fld gs-fld"><span>${label}</span><textarea rows="2" maxlength="600" data-gin="${esc(feld)}" data-art="${art}"${extra||''} placeholder="${esc(ph||'')}">${esc(wert||'')}</textarea></label>`; }
@@ -1335,10 +1439,12 @@ function gsReg(art, feld, wert, label, extra){ const v = gsZahl(wert);
 function gsKein(){ return `<div class="gs-leer">${ic('info')}<p>Wähle zuerst deinen Satz. Dann werden deine Antworten gespeichert.</p><a class="btn sec" href="${GS_K}/einstieg">Zu „Dein Satz“ ${ic('right')}</a></div>`; }
 function gsKopf(e){ return `<div class="gs-kopf"><span class="gs-lbl">Du arbeitest an</span><p class="gs-satz">${gsQ(e.satz)}</p></div>`; }
 function gsHtml(b){
+  if(b.teil==='e2-plan' || b.teil==='e2-auswertung') gsExIds();
   const e = gsAktiv(), t = b.teil;
   switch(t){
     case 'satz': return gsSatzHtml(e);
-    case 'e1-alt': return e ? `${gsTa('f','satz',e.satz,'Dein alter Satz, wörtlich','Ich bin …',' data-e1="1"')}${gsReg('f','wahr',e.wahr,'Wie wahr fühlt er sich gerade an?',' data-e1="1"')}` : gsKein();
+    case 'e1-alt': { if(!e) return gsKein(); const det = gsDet(e);   /* v1.3.53: aktiver Satz aus dem Einstieg, Regler mit Detektor-Wert vorbelegt */
+      return `${gsKopf(e)}<button type="button" class="gs-link" data-gsa="anpassen" aria-expanded="${gsUi.anpassen}">${ic('edit')} Formulierung anpassen</button>${gsUi.anpassen ? gsTa('f','satz',e.satz,'Dein Satz, wörtlich','Ich bin …',' data-e1="1"') : ''}${gsReg('f','wahr',e.wahr,det!==null ? `Im Detektor: ${det} von 10. Und heute?` : 'Wie wahr fühlt er sich gerade an?',' data-e1="1"')}`; }
     case 'e1-fragen': { const F = b.fragen||[];
       if(!e) return `<ol>${F.map(f=>`<li>${inl(f.text)}</li>`).join('')}</ol>${gsKein()}`;
       const p = (e.pruefung && typeof e.pruefung==='object') ? e.pruefung : {};
@@ -1346,14 +1452,16 @@ function gsHtml(b){
     case 'e1-neu': return e ? gsTa('f','neuerSatz',e.neuerSatz,'Dein neuer Satz','Ich lerne gerade …',' data-e1="1"') : '';
     case 'e1-check': { if(!e) return ''; const n = gsZahl(e.neuWahr);
       return `${gsReg('f','neuWahr',e.neuWahr,'Wie wahr fühlt sich dein neuer Satz an?',' data-e1="1"')}<p class="gs-hint" data-gs-unter6${n!==null&&n<6?'':' hidden'}>${ic('info')} Unter 6? Mach deinen Satz ein Stück kleiner, bis er passt.</p>${e.neuerSatz?`<p class="gs-ok">${ic('check')} Gespeichert unter „Meine Glaubenssätze“.</p>`:''}`; }
-    case 'e2-plan': { if(!e) return gsKein(); const o = gsOffen(e);
-      if(o) return `<div class="gs-box"><span class="gs-lbl">Dein Experiment${o.datum?` · geplant am ${gsDat(o.datum)}`:''}</span>${o.plan?`<p>${esc(o.plan)}</p>`:''}${o.vorhersage?`<p class="gs-mini"><b>Vorhersage:</b> ${esc(o.vorhersage)}${gsZahl(o.sicherheit)!==null?` (Sicherheit ${gsZahl(o.sicherheit)} von 10)`:''}</p>`:''}<p class="gs-mini">${ic('info')} Die Auswertung machst du unten bei Schritt 4.</p></div>`;
-      const d = gsEntwurf;
-      return `<div class="gs-box">${gsTa('d','vorhersage',d.vorhersage,'Was sagt dein alter Satz voraus?','Wenn ich …, dann …')}${gsReg('d','sicherheit',d.sicherheit??null,'Wie sicher bist du dir?')}${gsTa('d','plan',d.plan,'Dein Mini-Experiment: Was machst du, wann und wo?','Am Donnerstag in der Mittagspause …')}<button type="button" class="btn block" data-gsa="ex-plan">${ic('save')} Experiment speichern</button></div>`; }
-    case 'e2-auswertung': { if(!e) return ''; const o = gsOffen(e), fertig = (e.experimente||[]).filter(x=>x && x.fertig);
-      let h = o ? `<div class="gs-box">${gsTa('f','ex.ergebnis',o.ergebnis,'Was ist wirklich passiert? Was davon hatte dein alter Satz vorhergesagt?','')}${gsTa('f','ex.gelernt',o.gelernt,'Was nimmst du mit?','')}${gsReg('f','ex.altWahrDanach',o.altWahrDanach??null,'Wie wahr fühlt sich der alte Satz jetzt an?')}<button type="button" class="btn block" data-gsa="ex-fertig">${ic('check')} Auswertung speichern</button></div>`
-        : (fertig.length ? '' : `<p class="gs-mini">${ic('info')} Sobald du oben dein Experiment gespeichert hast, wertest du es hier aus.</p>`);
-      if(fertig.length) h += `<details class="acc gs-acc"><summary>${ic('flask')}<span>Deine ausgewerteten Experimente (${fertig.length})</span>${ic('down','chv')}</summary><div class="acb">${fertig.slice().reverse().map(x=>`<div class="gs-item"><small>${gsDat(x.datum)}${gsZahl(x.altWahrDanach)!==null?` · alter Satz danach: ${gsZahl(x.altWahrDanach)} von 10`:''}</small>${x.plan?`<p><b>${esc(x.plan)}</b></p>`:''}${x.ergebnis?`<p>${esc(x.ergebnis)}</p>`:''}${x.gelernt?`<p class="gs-mini">Mitgenommen: ${esc(x.gelernt)}</p>`:''}</div>`).join('')}</div></details>`;
+    case 'e2-plan': { if(!e) return gsKein(); const off = gsExOffene(e); let h = '';
+      if(!gsUi.exEdit) h += off.map(x=>gsExKarte(e, x)).join('');
+      if(gsUi.exEdit || gsUi.neu || !off.length) h += gsExForm(e);
+      else h += `<button type="button" class="btn ghost block" data-gsa="ex-neu">${ic('plusbox')} Weiteres Experiment planen</button>`;
+      return h; }
+    case 'e2-auswertung': { if(!e) return ''; const off = gsExOffene(e), fertig = gsExFertige(e), o = gsZiel(e), aend = !!(gsUi.aendern && o && o.fertig); let h = '';
+      if(!aend && off.length>1) h += `<label class="fld gs-fld"><span>Welches Experiment wertest du aus?</span><select data-gsel="auswahl">${off.map(x=>`<option value="${esc(x.id)}"${o && x.id===o.id?' selected':''}>${esc(gsExLabel(x))}</option>`).join('')}</select></label>`;
+      if(o) h += `<div class="gs-box">${aend?`<span class="gs-lbl">Auswertung ändern</span>`:''}${(aend || off.length>1) && o.plan ? `<p class="gs-mini"><b>${esc(o.plan)}</b></p>` : ''}${gsTa('f','ex.ergebnis',o.ergebnis,'Was ist wirklich passiert? Was davon hatte dein alter Satz vorhergesagt?','')}${gsTa('f','ex.gelernt',o.gelernt,'Was nimmst du mit?','')}${gsReg('f','ex.altWahrDanach',o.altWahrDanach??null,'Wie wahr fühlt sich der alte Satz jetzt an?')}<button type="button" class="btn block" data-gsa="ex-fertig">${ic('check')} Auswertung speichern</button>${aend?`<button type="button" class="btn ghost block" data-gsa="aend-abbr">Abbrechen</button>`:''}</div>`;
+      else if(!fertig.length) h += `<p class="gs-mini">${ic('info')} Sobald du oben dein Experiment festgehalten hast, wertest du es hier aus.</p>`;
+      if(fertig.length) h += `<details class="acc gs-acc"><summary>${ic('flask')}<span>Deine ausgewerteten Experimente (${fertig.length})</span>${ic('down','chv')}</summary><div class="acb">${fertig.slice().reverse().map(x=>`<div class="gs-item"><small>${gsDat(x.datum)}${gsZahl(x.altWahrDanach)!==null?` · alter Satz danach: ${gsZahl(x.altWahrDanach)} von 10`:''}</small>${x.plan?`<p><b>${esc(x.plan)}</b></p>`:''}${x.ergebnis?`<p>${esc(x.ergebnis)}</p>`:''}${x.gelernt?`<p class="gs-mini">Mitgenommen: ${esc(x.gelernt)}</p>`:''}<button type="button" class="gs-link" data-gsa="ex-aend" data-id="${esc(x.id)}">${ic('edit')} Auswertung ändern</button></div>`).join('')}</div></details>`;
       if(!o && fertig.length) h += `<p class="gs-mini">${ic('check')} Lust auf ein weiteres Experiment? Oben bei Schritt 2 kannst du das nächste planen.</p>`;
       return h; }
     case 'e4-rueckblick': { if(!e) return gsKein(); const v = (e.verlauf||[]).filter(x=>x && typeof x==='object'), v0 = v[0], vl = v.length>1 ? v[v.length-1] : null, nG = (e.gegenbeweise||[]).length, nE = (e.experimente||[]).filter(x=>x&&x.fertig).length;
@@ -1372,19 +1480,20 @@ function gsHtml(b){
       let h = `<div class="gs-box">${gsKopf(e)}<div class="gs-zaehler" aria-label="${n} von 7 Gegenbeweisen">${[0,1,2,3,4,5,6].map(i=>`<span class="${i<n?'on':''}"></span>`).join('')}<b>${n} von 7</b></div>`;
       h += `${gsTa('d','gb',gsEntwurf.gb,'Dein Gegenbeweis von heute','Ein Stichwort reicht')}<button type="button" class="btn block" data-gsa="gb-ok">${ic('save')} Gegenbeweis speichern</button>`;
       if(n) h += `<ol class="gs-gb">${g.map((x,i)=>`<li><small>Tag ${i+1}${x.datum?` · ${gsDat(x.datum)}`:''}</small><span>${esc(x.text)}</span><button type="button" class="iconbtn gs-del" data-gsa="gb-weg" data-i="${i}" aria-label="Gegenbeweis löschen">${ic('trash')}</button></li>`).join('')}</ol>`;
-      h += n>=7 ? `<a class="btn block" href="${GS_K}/werkzeug?a=etappe4">${n} von 7 geschafft: weiter zu Etappe 4 ${ic('right')}</a>` : `<a class="btn ghost block" href="${GS_K}/werkzeug?a=etappe4">Zu Etappe 4 ${ic('right')}</a>`;
+      h += n>=7 ? `<a class="btn block" href="${GS_K}/etappe4">${n} von 7 geschafft: weiter zu Etappe 4 ${ic('right')}</a>` : `<a class="btn ghost block" href="${GS_K}/etappe4">Zu Etappe 4 ${ic('right')}</a>`;
       return h + `</div>`; }
   }
   return '';
 }
+function gsDetLink(){ return `<a class="gs-link" href="#/x/glaubenssatz-detektor" data-xtitel="Der Glaubenssatz-Detektor" data-xkey="k06/einstieg/gs/detektor">${ic('search')} Zum Glaubenssatz-Detektor</a>`; }
 function gsSatzHtml(e){
   const L = gsSortiert();
-  if(e && !gsUi.waehlen){
+  if(e && !gsUi.waehlen){   /* v1.3.53: gewählt = gespeichert (aktiv), kein Start-Button; die Weiter-Karte führt zum Brain-Fact */
     const st = gsStatus(e), w = gsZahl(e.wahr);
     return `<div class="gs-box gs-karte"><span class="gs-lbl">Dein Satz</span><p class="gs-satz gross">${gsQ(e.satz)}</p>
       <div class="gs-meta"><span class="pill ${st==='Umgeschrieben'?'ok':st==='In Arbeit'?'todo':''}"><span class="dot"></span>${esc(st)}</span>${w!==null?`<span>Wie wahr: ${w} von 10</span>`:''}</div>
       ${e.neuerSatz?`<p class="gs-mini"><b>Neuer Satz:</b> ${gsQ(e.neuerSatz)}</p>`:''}
-      <a class="btn block" href="${GS_K}/werkzeug?a=etappe1">Mit diesem Satz starten ${ic('right')}</a>
+      <p class="gs-mini gs-beisatz">Diesen Satz gehen wir gleich an. Vorher schauen wir uns im Brain-Fact an, wie das geht.</p>
       <button type="button" class="btn ghost block" data-gsa="waehlen">Anderen Satz wählen</button></div>`;
   }
   let h = `<div class="gs-box gs-karte"><span class="gs-lbl">Dein Satz</span>`;
@@ -1392,10 +1501,11 @@ function gsSatzHtml(e){
     h += `<p class="gs-mini">Wähle den Satz, mit dem du starten willst:</p><div class="gs-wahl">${L.map(x=>{ const w = gsZahl(x.wahr), st = gsStatus(x), gut = w!==null && w>=4 && w<=7 && st!=='Umgeschrieben';
       return `<button type="button" data-gsa="setz" data-id="${esc(x.id)}"${x.id===gsAktivId()?' aria-pressed="true"':''}><span class="gs-ws">${gsQ(x.satz)}</span><small>${esc(st)}${w!==null?` · ${w} von 10`:''}${gut?' · <span class="chip">guter Startsatz</span>':''}</small></button>`; }).join('')}</div>`;
   } else {
-    h += `<p class="gs-mini">Noch kein Satz gespeichert.</p><a class="btn sec block" href="#/x/glaubenssatz-detektor" data-xtitel="Der Glaubenssatz-Detektor" data-xkey="k06/einstieg/gs/detektor">${ic('search')} Zum Glaubenssatz-Detektor</a>`;
+    h += `<p class="gs-mini">Noch kein Satz gespeichert.</p>`;
   }
   if(gsUi.eigen || !L.length) h += `${gsTa('d','eigen',gsEntwurf.eigen,'Dein eigener Satz','Ich bin …')}<button type="button" class="btn block" data-gsa="eigen-ok">${ic('save')} Satz speichern</button>`;
   else h += `<button type="button" class="btn ghost block" data-gsa="eigen">${ic('edit')} Eigenen Satz eingeben</button>`;
+  h += `<div class="gs-detl">${gsDetLink()}</div>`;
   if(e) h += `<button type="button" class="btn ghost block" data-gsa="abbrechen">Abbrechen</button>`;
   return h + `</div>`;
 }
@@ -1404,7 +1514,7 @@ function gsRefresh(){ document.querySelectorAll('#app .gs[data-gs]').forEach(el=
 function gsSetF(pfad, v){
   return gsAendere(e=>{
     if(pfad.startsWith('pruefung.')){ if(!e.pruefung || typeof e.pruefung!=='object') e.pruefung = {}; e.pruefung[pfad.slice(9)] = v; }
-    else if(pfad.startsWith('ex.')){ const o = gsOffen(e); if(o) o[pfad.slice(3)] = v; }
+    else if(pfad.startsWith('ex.')){ const o = gsZiel(e); if(o){ o[pfad.slice(3)] = v; o.geaendert = gsIso(); } }
     else if(pfad==='satz'){ if(String(v).trim()) e.satz = v; }
     else e[pfad] = v;
     if(pfad==='wahr' || pfad==='neuWahr') gsVerlaufStart(e);
@@ -1412,6 +1522,7 @@ function gsSetF(pfad, v){
 }
 function gsWert(el){ return el.type==='range' ? parseInt(el.value,10) : el.value; }
 document.addEventListener('input', e=>{
+  const kl = e.target.closest && e.target.closest('[data-kal]'); if(kl){ gsKalIn(kl); return; }
   const el = e.target.closest && e.target.closest('[data-gin]'); if(!el) return;
   const f = el.dataset.gin, v = gsWert(el);
   if(el.type==='range'){ const z = el.closest('.gs-reg'); if(z) z.querySelector('.gs-z').textContent = v; if(f==='neuWahr'){ const hn = el.closest('.gs').querySelector('[data-gs-unter6]'); if(hn) hn.hidden = !(v<6); } }
@@ -1421,6 +1532,8 @@ document.addEventListener('input', e=>{
   clearTimeout(gsT); gsT = setTimeout(()=>{ gsSetF(f, v); if(el.dataset.e1) gsAendere(gsStart); }, 450);
 });
 document.addEventListener('change', e=>{
+  const sel = e.target.closest && e.target.closest('[data-gsel]');
+  if(sel){ const box = sel.closest('.gs'); clearTimeout(gsT); box && box.querySelectorAll('[data-gin][data-art="f"]').forEach(i=>gsSetF(i.dataset.gin, gsWert(i))); gsUi.auswahl = sel.value; gsRefresh(); return; }
   const el = e.target.closest && e.target.closest('[data-gin]'); if(!el || el.dataset.art==='d') return;
   clearTimeout(gsT); gsSetF(el.dataset.gin, gsWert(el)); if(el.dataset.e1) gsAendere(gsStart);
 });
@@ -1428,6 +1541,7 @@ document.addEventListener('click', async e=>{
   const el = e.target.closest('[data-gsa]'); if(!el) return;
   const a = el.dataset.gsa; const D2 = gsEntwurf;
   if(a==='waehlen'){ gsUi.waehlen = true; gsUi.eigen = false; }
+  else if(a==='anpassen'){ clearTimeout(gsT); const bx = el.closest('.gs'); bx && bx.querySelectorAll('[data-gin][data-art="f"]').forEach(i=>gsSetF(i.dataset.gin, gsWert(i))); gsUi.anpassen = !gsUi.anpassen; }
   else if(a==='waehlen-go'){ gsUi.waehlen = true; gsUi.keep = true; return; }
   else if(a==='abbrechen'){ gsUi.waehlen = false; gsUi.eigen = false; }
   else if(a==='eigen'){ gsUi.eigen = true; }
@@ -1437,10 +1551,23 @@ document.addEventListener('click', async e=>{
     arr.push({id, datum:gsHeute(), geaendert:gsHeute(), modus:'solo', quelle:'eigen', status:'Aufgespürt', cluster:null, situation:'', schlimmstes:'', satz:t, wahr:null, treffer:0, preis:[], preisText:'', gewicht:5, neuerSatz:'', bereiche:[]});
     gsSpeichere(arr); lsSet(GS_AKTIV, id); D2.eigen = ''; gsUi.waehlen = false; gsUi.eigen = false; toast('Dein Satz ist gespeichert.'); }
   else if(a==='ex-plan'){ const p = (D2.plan||'').trim(), v = (D2.vorhersage||'').trim(); if(!p && !v){ toast('Schreib zuerst deine Vorhersage oder dein Experiment auf.'); return; }
-    gsAendere(x=>{ if(!Array.isArray(x.experimente)) x.experimente = []; x.experimente.push({datum:gsHeute(), vorhersage:v, sicherheit:gsZahl(D2.sicherheit), plan:p, ergebnis:'', gelernt:'', altWahrDanach:null, fertig:false}); gsStart(x); });
-    D2.vorhersage = D2.plan = ''; D2.sicherheit = null; toast('Experiment gespeichert. Viel Erfolg!'); }
-  else if(a==='ex-fertig'){ const box = el.closest('.gs'); box && box.querySelectorAll('[data-gin]').forEach(i=>{ if(i.dataset.art==='f') gsSetF(i.dataset.gin, gsWert(i)); });
-    gsAendere(x=>{ const o = gsOffen(x); if(!o) return; o.fertig = true; o.datumAuswertung = gsHeute(); if(gsZahl(o.altWahrDanach)!==null) x.wahr = gsZahl(o.altWahrDanach); }); toast('Auswertung gespeichert.'); }
+    const dT = (D2.terminD||'').trim(), tT = (D2.terminT||'').trim(), termin = dT ? dT + (tT ? 'T'+tT : '') : '', eid = gsUi.exEdit;
+    gsAendere(x=>{ if(!Array.isArray(x.experimente)) x.experimente = [];
+      if(eid){ const o = gsExById(x, eid); if(o){ o.vorhersage = v; o.sicherheit = gsZahl(D2.sicherheit); o.plan = p; o.termin = termin; o.geaendert = gsIso(); } }
+      else { x.experimente.push({id:gsNeueId('x'), datum:gsHeute(), vorhersage:v, sicherheit:gsZahl(D2.sicherheit), plan:p, termin, ergebnis:'', gelernt:'', altWahrDanach:null, fertig:false, geaendert:gsIso()}); gsStart(x); } });
+    D2.vorhersage = D2.plan = D2.terminD = D2.terminT = ''; D2.sicherheit = null; gsUi.exEdit = null; gsUi.neu = false; toast(eid ? 'Experiment aktualisiert.' : 'Experiment festgehalten. Viel Erfolg!'); }
+  else if(a==='ex-neu'){ gsUi.neu = true; gsUi.exEdit = null; D2.vorhersage = D2.plan = D2.terminD = D2.terminT = ''; D2.sicherheit = null; }
+  else if(a==='ex-abbr'){ gsUi.neu = false; gsUi.exEdit = null; D2.vorhersage = D2.plan = D2.terminD = D2.terminT = ''; D2.sicherheit = null; }
+  else if(a==='ex-edit'){ const ee = gsAktiv(), x = ee && gsExById(ee, el.dataset.id); if(!x) return; const p = gsTerminTeile(x);
+    D2.vorhersage = x.vorhersage||''; D2.plan = x.plan||''; D2.sicherheit = gsZahl(x.sicherheit); D2.terminD = p.d; D2.terminT = p.t; gsUi.exEdit = x.id; gsUi.neu = false; }
+  else if(a==='ex-kal'){ gsUi.kal = gsUi.kal===el.dataset.id ? null : el.dataset.id; }
+  else if(a==='ex-kopieren' || a==='ex-teilen'){ const ee = gsAktiv(), x = ee && gsExById(ee, el.dataset.id); if(!x) return; const txt = gsExText(ee, x); if(a==='ex-kopieren') gsKopieren(txt, false); else gsTeilen(txt); return; }
+  else if(a==='ex-ics'){ const ee = gsAktiv(), x = ee && gsExById(ee, el.dataset.id); if(!x) return; const bx = el.closest('.gs-kal'), d = bx ? bx.querySelector('[data-kf="d"]').value : '', t = bx ? bx.querySelector('[data-kf="t"]').value : ''; gsIcsDatei(gsIcsText(ee, x, d, t)); return; }
+  else if(a==='ex-aend'){ gsUi.aendern = el.dataset.id; }
+  else if(a==='aend-abbr'){ gsUi.aendern = null; }
+  else if(a==='ex-fertig'){ const box = el.closest('.gs'); clearTimeout(gsT); box && box.querySelectorAll('[data-gin]').forEach(i=>{ if(i.dataset.art==='f') gsSetF(i.dataset.gin, gsWert(i)); });
+    gsAendere(x=>{ const o = gsZiel(x); if(!o) return; o.fertig = true; o.datumAuswertung = gsHeute(); o.geaendert = gsIso(); if(gsZahl(o.altWahrDanach)!==null) x.wahr = gsZahl(o.altWahrDanach); });   /* zuletzt gespeicherte Auswertung setzt `wahr` */
+    gsUi.aendern = null; toast('Auswertung gespeichert.'); }
   else if(a==='rb-ok'){ if(D2.rbAlt==null && D2.rbNeu==null){ toast('Bewerte zuerst beide Sätze.'); return; }
     gsAendere(x=>{ if(!Array.isArray(x.verlauf) || !x.verlauf.length) gsVerlaufStart(x); const ra = gsZahl(D2.rbAlt), rn = gsZahl(D2.rbNeu);
       x.verlauf.push({datum:gsHeute(), altWahr:ra, neuWahr:rn}); if(ra!==null) x.wahr = ra; if(rn!==null) x.neuWahr = rn; });
@@ -1491,25 +1618,27 @@ async function renderSlide(app, r){
   const i = S.findIndex(s=>s.id===r.slide);
   if(i<0){ location.replace('#/k/'+kapRouteId(k)); return; }
   const s = S[i], prev = S[i-1], next = S[i+1];
+  const slideEin = navDir; navDir = null;   /* v1.3.53: Einblend-Richtung nach Wischen */
   D.letzte[k.id] = s.id; saveData();
   const rb = RUBRIK[s.rubrik] || {label:s.rubrik, icon:'chev'};
   document.title = `${s.titel} · ${titel()}`;
-  const segs = `<nav class="segs" aria-label="Etappen">${S.map((x,j)=>`<a href="#/k/${kapRouteId(k)}/${encodeURIComponent(x.id)}" data-rep="1" data-sid="${esc(x.id)}" class="${j===i?'cur':(D.gelesen[sKey(k,x)]?'r':'')}" aria-label="${esc(x.titel)}"></a>`).join('')}</nav>`;
+  const segs = `<nav class="segs" aria-label="Teile">${S.map((x,j)=>`<a href="#/k/${kapRouteId(k)}/${encodeURIComponent(x.id)}" data-rep="1" data-sid="${esc(x.id)}" class="${j===i?'cur':(D.gelesen[sKey(k,x)]?'r':'')}${x.gruppe?' g':''}" aria-label="${esc(x.titel)}"></a>`).join('')}</nav>`;
   const ctx = {k, s, path:`${k.id}/${s.id}`};
-  GS_BL = {}; if(!gsUi.keep){ gsUi.waehlen = false; gsUi.eigen = false; } gsUi.keep = false;   /* v1.3.52 */
+  GS_BL = {}; if(!gsUi.keep){ gsUi.waehlen = false; gsUi.eigen = false; gsUi.anpassen = false; gsUi.neu = false; gsUi.exEdit = null; gsUi.kal = null; gsUi.aendern = null; } gsUi.keep = false;   /* v1.3.52 */
   let html = `<div class="view">${bar(`<span class="st2"><b>${esc(rb.label)}</b><small>${k.nr?`Kapitel ${k.nr}`:'Bonus'} · Teil ${i+1} von ${S.length}</small></span>`, segs)}
     <div class="shead"><img src="${esc(s.header||k.cover)}" alt=""></div>
-    <article class="wrap slide" id="slide"><div class="rubrik">${rubIcon(s.rubrik,32)} ${esc(rb.label)}</div><h1>${esc(s.titel)}</h1>
+    <article class="wrap slide${slideEin?' in-'+slideEin:''}" id="slide"><div class="rubrik">${slideIcon(s,32)} ${esc(rb.label)}</div><h1>${esc(s.titel)}</h1>
     ${I.beispiel?`<div class="beispiel" style="margin:-6px 0 18px">${ic('info')}<span>Beispielinhalt – die echten Texte folgen.</span></div>`:''}
     <div class="bl">${blocks(s.bloecke, ctx)}</div>`;
   if(s.lese && s.lese.length) html += `<details class="acc lese vv"><summary>${ic('book')}<span>Lieber lesen statt hören?</span>${ic('down','chv')}</summary><div class="acb bl">${blocks(s.lese, {...ctx, path:ctx.path+'/lese', lese:true})}</div></details>`;
   if(s.merkzettel && s.merkzettel.length) html += `<details class="acc merk vv"><summary>${ic('bulb')}<span>Merkzettel</span>${ic('down','chv')}</summary><div class="acb bl">${blocks(s.merkzettel, {...ctx, path:ctx.path+'/merk'})}</div></details>`;   /* v1.3.22: BrainFact-Reihenfolge Teaser → Podcast → „Lieber lesen statt hören?“ → Merkzettel (zugeklappt), Feld `merkzettel`; v1.3.25: Umbenennung zu Merkzettel, neues Feld `nach` (Blöcke nach dem Merkzettel) */
   if(s.nach && s.nach.length) html += `<div class="bl">${blocks(s.nach, {...ctx, path:ctx.path+'/nach'})}</div>`;   /* v1.3.25: Karten nach dem Merkzettel (k03: Kreislauf) */
+  /* v1.3.53: K6-Ausnahme – die Mission liegt innerhalb des Mind-Hacks (danach kommt etappe4), das Sonderende greift dort nicht mehr */
   if(s.rubrik==='mission' && next && next.rubrik==='quellen'){   /* v1.3.52: nur wenn danach die Quellen kommen (k06: danach Extra) · v1.3.9: Wahl schon am Ende von „Mission Alltag“ – primär nächstes Kapitel (wie auf dem Quellen-Slide), sekundär Quellen */
     html += naechstWeiter(k, true);
     html += `<a class="btn ghost block sek" href="#/k/${kapRouteId(k)}/${encodeURIComponent(next.id)}" data-rep="1">Zu den ${esc((RUBRIK[next.rubrik]||{}).label||next.titel)} ${ic('right')}</a>`;
   }
-  else if(next) html += `<a class="weiter" href="#/k/${kapRouteId(k)}/${encodeURIComponent(next.id)}" data-rep="1" data-endcard><span class="k"><span class="l">Weiter: ${esc((RUBRIK[next.rubrik]||{}).label||'')}</span><div class="n">${esc(next.titel)}</div></span><span class="go">${ic('right')}</span></a>`;
+  else if(next) html += `<a class="sprung" href="#/k/${kapRouteId(k)}/${encodeURIComponent(next.id)}" data-rep="1" data-endcard>${RUBRIK[next.rubrik]?`<span class="spi">${slideIcon(next,40)}</span>`:''}<span class="l">Nächster Teil</span><span class="n">${esc(next.titel)}</span><span class="pf" aria-hidden="true">${ic('right')}</span><span class="wh2" aria-hidden="true">wischen oder tippen</span></a>`;   /* v1.3.53: Sprungbrett statt Karte */
   else html += naechstWeiter(k);
   if(prev) html += `<a class="zurueck" href="#/k/${kapRouteId(k)}/${encodeURIComponent(prev.id)}" data-rep="1">${ic('up')} Zurück: ${esc(prev.titel)}</a>`;
   else html += `<a class="zurueck" href="#/k/${kapRouteId(k)}">${ic('up')} Zur Kapitelübersicht</a>`;
@@ -2351,17 +2480,53 @@ document.addEventListener('change', async e=>{
 });
 document.getElementById('dlgSperre').addEventListener('click', e=>{ if(e.target.id==='dlgSperre') closeDlg(e.target); });  /* Tipp auf Hintergrund schließt */
 /* Wischen zwischen Slides (location.replace) – spec/00 §2.3 */
-let tStart = null;
-document.addEventListener('touchstart', e=>{ if(curRoute.name!=='slide' || e.touches.length!==1 || e.target.closest('input,.audio,details summary,#lb')) { tStart=null; return; } tStart = {x:e.touches[0].clientX, y:e.touches[0].clientY, t:Date.now()}; }, {passive:true});
-document.addEventListener('touchend', e=>{
-  if(!tStart) return; const dx = e.changedTouches[0].clientX - tStart.x, dy = e.changedTouches[0].clientY - tStart.y; const dt = Date.now()-tStart.t; tStart = null;
-  if(Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy)*1.6 || dt > 700) return;
-  const k = kapFromRoute(curRoute.kap); const I = INH[k && k.id]; if(!I) return;
-  const S = I.data.slides, i = S.findIndex(s=>s.id===curRoute.slide);
-  const t = dx < 0 ? S[i+1] : S[i-1];
-  if(t) wischWeg(true);   /* spec/06 §5 */
-  if(t) location.replace(`#/k/${kapRouteId(k)}/${encodeURIComponent(t.id)}`);
+/* v1.3.53 Block A: Wischen mit Mitziehen. Richtungssperre nach 10 px (vertikal = normales Scrollen), nur article.slide wird per transform gezogen (nicht .view → sticky .bar bleibt),
+   Schwelle 25 % der Breite oder Flick, Navigation weiter per location.replace; neues Slide gleitet per .in-r/.in-l ein. Wischen markiert NICHT „gelesen“. */
+let tStart = null, swBusy = false;
+const SW_SKIP = 'input,textarea,select,button,.audio,video,.gs-reg,[contenteditable],#lb,details summary';
+const swRuhig = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+function swXScroll(el){ for(let q=el; q && q!==document.body; q=q.parentElement){ if(q.scrollWidth>q.clientWidth+2){ const ox = getComputedStyle(q).overflowX; if(ox==='auto' || ox==='scroll') return true; } } return false; }
+function swZiel(dx){ const k = kapFromRoute(curRoute.kap); const I = k && INH[k.id]; if(!I) return null; const S = I.data.slides, i = S.findIndex(s=>s.id===curRoute.slide); const t = dx < 0 ? S[i+1] : S[i-1]; return t ? {k, t} : null; }
+function swFeder(art){ if(!art) return; art.style.transition = 'transform .25s var(--ease)'; art.style.transform = 'translateX(0)'; setTimeout(()=>{ art.style.transition=''; art.style.transform=''; art.style.willChange=''; }, 280); }
+document.addEventListener('touchstart', e=>{
+  tStart = null; if(swBusy || curRoute.name!=='slide' || e.touches.length!==1) return;
+  const x = e.touches[0].clientX, y = e.touches[0].clientY, W = window.innerWidth;
+  if(x < 24 || x > W-24) return;   /* iOS-Zurück-Geste am Rand nicht stören */
+  const tg = e.target; if(!tg || !tg.closest || tg.closest(SW_SKIP) || swXScroll(tg)) return;
+  const art = document.getElementById('slide'); if(!art) return;
+  tStart = {x, y, t:Date.now(), lock:null, art, W, dx:0, px:x, pt:Date.now(), v:0};
 }, {passive:true});
+document.addEventListener('touchmove', e=>{
+  const T = tStart; if(!T) return;
+  if(e.touches.length!==1){ if(T.lock==='h') swFeder(T.art); tStart = null; return; }
+  const dx = e.touches[0].clientX - T.x, dy = e.touches[0].clientY - T.y;
+  if(T.lock===null){
+    if(Math.max(Math.abs(dx), Math.abs(dy)) < 10) return;
+    if(Math.abs(dx) > Math.abs(dy)){ T.lock = 'h'; T.art.style.willChange = 'transform'; T.art.style.transition = 'none'; } else { tStart = null; return; }
+  }
+  if(e.cancelable) e.preventDefault();
+  const now = Date.now(), cx = e.touches[0].clientX;
+  if(now - T.pt > 0){ T.v = (cx - T.px) / (now - T.pt); } T.px = cx; T.pt = now; T.dx = dx;
+  const hat = !!swZiel(dx);
+  const off = hat ? dx : Math.sign(dx) * Math.min(70, Math.abs(dx) * 0.3);   /* ohne Ziel: nur mit Widerstand */
+  T.art.style.transform = `translateX(${off}px)`;
+}, {passive:false});
+function swEnde(abbruch){
+  const T = tStart; tStart = null; if(!T || T.lock!=='h') return;
+  const dx = T.dx, z = swZiel(dx);
+  const flick = Math.abs(T.v) > 0.5 && Math.abs(dx) > 40 && Math.sign(T.v) === Math.sign(dx) && (Date.now() - T.pt) < 120;
+  if(abbruch || !z || !(Math.abs(dx) >= T.W*0.25 || flick)){ swFeder(T.art); return; }
+  wischWeg(true);   /* spec/06 §5 */
+  const hash = `#/k/${kapRouteId(z.k)}/${encodeURIComponent(z.t.id)}`;
+  const dir = dx < 0 ? 'r' : 'l';
+  if(swRuhig()){ location.replace(hash); return; }
+  swBusy = true;
+  T.art.style.transition = 'transform .2s ease-out, opacity .2s ease-out';
+  T.art.style.transform = `translateX(${dx < 0 ? -T.W : T.W}px)`; T.art.style.opacity = '0';
+  setTimeout(()=>{ navDir = dir; swBusy = false; location.replace(hash); setTimeout(()=>{ navDir = null; }, 1500); }, 200);
+}
+document.addEventListener('touchend', ()=>swEnde(false), {passive:true});
+document.addEventListener('touchcancel', ()=>swEnde(true), {passive:true});
 /* spec/04 §4: Lightbox – Tipp auf Inhaltsbild (figure in .bl; nicht Cover/Header/Icons) → Vollbild.
    Eigener Pinch-Zoom (touch-action:none, keine Bibliothek), Doppeltipp 1×/2,5×, Schließen per X, Tipp auf Hintergrund, Handy-Zurück (history state). */
 const LB = {s:1, tx:0, ty:0, r0:null, t:null, moved:false, lastTap:0};

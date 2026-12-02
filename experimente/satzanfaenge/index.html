@@ -80,6 +80,7 @@ textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
 .gespeichert{font-size:.86rem;color:var(--healthy);min-height:1.2em;margin-top:4px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){.screen.on{animation:none}.ring.lauf .fg{animation:none;stroke-dashoffset:0}}
+.aufl-liste{margin:.2rem 0 1rem;padding-left:1.3rem}.aufl-liste li{margin:.25rem 0}
 </style>
 </head>
 <body>
@@ -121,6 +122,7 @@ textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
     <h1 id="t-aufl">Auflösung</h1>
     <p><strong>Und? Welcher Satz war am schnellsten fertig?</strong></p>
     <p>Schau ihn dir kurz an. Fühlt er sich an wie eine Meinung? Oder eher wie eine Tatsache, so nach dem Motto „ist halt so“?</p>
+    <ul class="aufl-liste" id="aufl-liste"></ul>
     <p>Spannend ist nicht, was du geantwortet hast. Spannend ist, wie schnell die Antwort da war. Du musstest sie nicht erfinden. Sie lag schon bereit.</p>
     <p>Solche fertigen Sätze über dich, andere und die Welt hat jeder Mensch. Manche tragen dich. Andere bremsen dich, ohne dass du es merkst. Genau um die geht es in diesem Kapitel.</p>
     <div class="karte">
@@ -239,7 +241,8 @@ function inDenDetektor(){
     schreib(DET_KEY, JSON.stringify(arr));
   } catch(e){}
 }
-function aufloesung(){ stopp(); baueWahl(); zeige('s-aufl'); ansage('Auflösung'); }
+function baueListe(){ var ul=$('aufl-liste'); if(!ul||ul.childNodes.length) return; SAETZE.forEach(function(t){ var li=document.createElement('li'); li.textContent=t; ul.appendChild(li); }); }
+function aufloesung(){ stopp(); baueListe(); baueWahl(); zeige('s-aufl'); ansage('Auflösung'); }
 $('b-fertig').addEventListener('click', function(){ if (notiz.text !== undefined) speichere(); zurueck(); });
 $('b-nochmal').addEventListener('click', function(){ zeige('s-intro'); });
 

@@ -507,7 +507,9 @@ function norm(e){
     experimente: Array.isArray(e.experimente) ? e.experimente.filter(function(x){ return x && typeof x === 'object'; }) : [],
     gegenbeweise: Array.isArray(e.gegenbeweise) ? e.gegenbeweise.filter(function(x){ return x && typeof x === 'object' && typeof x.text === 'string'; }) : [],
     verlauf: Array.isArray(e.verlauf) ? e.verlauf.filter(function(x){ return x && typeof x === 'object'; }) : [],
-    wennDann: str(e.wennDann)
+    wennDann: str(e.wennDann),
+    /* v1.3.53: Detektor-Wert von „wahr“, bevor Kapitel 6 es überschreibt (Anzeige „Im Detektor: X von 10“) */
+    detektorWahr: (typeof e.detektorWahr === 'number' && isFinite(e.detektorWahr)) ? Math.max(0, Math.min(10, Math.round(e.detektorWahr))) : null
   };
 }
 function eintraege(){
@@ -1265,15 +1267,17 @@ function speichereAktuellen(){
   S.entryId = e.id;
   ersetzeEintrag(norm(e));
 }
-/* v1.3.52: Kapitel 6 ist da – Satz merken, Hinweis zeigen und direkt zu Kapitel 6, „Dein Werkzeug“ (Etappe 1) springen */
-var K6_ZIEL = '#/k/06/werkzeug?a=etappe1';
-function k6Setzen(id, box){
+/* Kapitel 6: Satz vormerken, Hinweis zeigen, danach nur „Zurück zur App“ (kein automatischer Sprung; die K5-Mission „Zu zweit“ soll nicht übersprungen werden) */
+function k6Setzen(id, box, knopf, nurZurueck){
   merkeAktiv(id);
   if (box) box.zeige('Kapitel 6 startet mit diesem Satz.');
-  setTimeout(function(){
-    if (window.parent !== window) parent.postMessage({ kk:'nav', ziel:K6_ZIEL }, '*');
-    else location.href = '../../' + K6_ZIEL;
-  }, 1200);
+  if (!box || !box.parentNode || box.querySelector('[data-k6zurueck]')) return;
+  if (nurZurueck){
+    Array.prototype.slice.call(box.parentNode.children).forEach(function(c){ if (c !== box) c.style.display = 'none'; });
+  } else if (knopf){ knopf.style.display = 'none'; }
+  var z = btn('Zurück zur App', 'leise', zurueck);
+  z.setAttribute('data-k6zurueck', '1');
+  box.parentNode.insertBefore(z, box.nextSibling);
 }
 
 /* Regler "Wie dringend will ich das ändern?" (Gewichtung 0 bis 10), geteilt von Abschluss, Detail und Bearbeiten */
@@ -1321,7 +1325,7 @@ function vEnde(){
   var st = statusBox();
   var aktionen = [];
   aktionen.push(btn('Satz sichern und zur Sammlung', 'primaer', function(){ go('sammlung'); }));
-  aktionen.push(btn('Kapitel 6: diesen Satz ins Wanken bringen', '', function(){ k6Setzen(S.entryId, st); }));
+  aktionen.push(btn('Für Kapitel 6 vormerken', '', function(ev){ k6Setzen(S.entryId, st, ev && ev.currentTarget, true); }));
   aktionen.push(st);
   var andere = andereTreffer();
   if (andere.length && !S.andereGesichert){
@@ -1542,7 +1546,7 @@ function vDetail(){
   nt.addEventListener('blur', sichern);
   kids.push(h('div', { class:'karte' }, [ h('label', { class:'feld', for:'d-neu', text:'Neuer Satz' }), nt, h('p', { class:'klein', text:'Wird automatisch gespeichert.' }) ]));
   kids.push(btn('Bearbeiten', '', function(){ openBearbeiten(e.id); }));
-  kids.push(btn('In Kapitel 6 bearbeiten', 'primaer', function(){ k6Setzen(e.id, box); }));
+  /* v1.3.54: Button „In Kapitel 6 bearbeiten“ entfällt (Marco, 02.12.) – Satzwahl passiert im K6-Einstieg */
   kids.push(box);
   kids.push(h('div', { class:'lbl', text:'Diesen Satz weitergeben' }));
   kids.push(exportLeiste(function(){ var x = eintragById(e.id); return x ? [x] : []; }));

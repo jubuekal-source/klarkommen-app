@@ -6,11 +6,12 @@
    "id": "einstieg",
    "rubrik": "einstieg",
    "header": "medien/bilder/rubrik/einstieg-portal.webp",
+   "icon": "klemmbrett",
    "titel": "Dein Einstieg: Vom Aufspüren zum Umschreiben",
    "bloecke": [
     {
      "typ": "absatz",
-     "text": "In Kapitel 5 hast du einen Satz von deiner Gästeliste geholt. Vielleicht so etwas wie „Ich bin nicht gut genug“ oder „Ich darf keine Fehler machen“. Jetzt schreibst du ihn um."
+     "text": "In Kapitel 5 hast du einen Satz von deiner Gästeliste geholt. Jetzt schreibst du ihn um."
     },
     {
      "typ": "absatz",
@@ -20,25 +21,6 @@
      "typ": "callout",
      "art": "tipp",
      "text": "**Du musst den neuen Satz nicht sofort fühlen. Du musst ihm Beweise liefern.**"
-    },
-    {
-     "typ": "ueberschrift",
-     "text": "Dein Satz"
-    },
-    {
-     "typ": "absatz",
-     "text": "Deine gespeicherten Sätze findest du unter „Meine Glaubenssätze“. Noch keinen Satz gefunden? Dann starte mit dem Glaubenssatz-Detektor in Kapitel 5 oder schreib deinen Satz einfach selbst auf."
-    },
-    {
-     "typ": "gs",
-     "teil": "satz"
-    },
-    {
-     "typ": "xlink",
-     "id": "glaubenssatz-detektor",
-     "anker": "sammlung",
-     "titel": "Meine Glaubenssätze",
-     "text": "Deine gesammelten Sätze ansehen und gewichten"
     },
     {
      "typ": "akkordeon",
@@ -51,20 +33,12 @@
      ]
     },
     {
-     "typ": "akkordeon",
-     "titel": "Wann solltest du dir Unterstützung holen?",
-     "bloecke": [
-      {
-       "typ": "absatz",
-       "text": "Hängt dein Satz an sehr belastenden Erinnerungen, arbeite nicht allein daran. Sprich mit einem Menschen, dem du vertraust, oder mit einer Fachperson. Hilfe-Adressen findest du in der Einführung."
-      },
-      {
-       "typ": "knopf",
-       "ziel": "#/einfuehrung/hilfe",
-       "label": "Zu den Hilfe-Adressen",
-       "icon": "info"
-      }
-     ]
+     "typ": "ueberschrift",
+     "text": "Dein Satz"
+    },
+    {
+     "typ": "gs",
+     "teil": "satz"
     }
    ],
    "lese": null
@@ -104,21 +78,7 @@
     },
     {
      "typ": "absatz",
-     "text": "Programme, die Prüfen und Ausprobieren verbinden, stärkten in Studien das Selbstwertgefühl, am deutlichsten, wenn man über mehrere Wochen dranbleibt (Kolubinski et al., 2018). Und angehende Therapeutinnen und Therapeuten, die beides an sich selbst ausprobierten, fanden das Ausprobieren überzeugender als das reine Nachdenken (Bennett-Levy, 2003). Kurz gesagt: Erleben schlägt Grübeln."
-    },
-    {
-     "typ": "akkordeon",
-     "titel": "Warum nicht einfach „Ich bin toll“ vor dem Spiegel sagen?",
-     "bloecke": [
-      {
-       "typ": "absatz",
-       "text": "Weil ein Satz, den du dir nicht glaubst, vermutlich eher zum Streit mit dir selbst wird. In einer bekannten Studie fühlten sich Menschen mit wenig Selbstvertrauen nach dem Wiederholen von „Ich bin liebenswert“ sogar schlechter (Wood et al., 2009). Eine spätere Wiederholung mit zwei Studien fand zwar keinen Schaden, aber auch keinen Nutzen (Flynn & Bordieri, 2020). Deshalb suchst du hier keinen Poster-Spruch, sondern einen Satz, der für dich stimmt."
-      }
-     ]
-    },
-    {
-     "typ": "absatz",
-     "text": "Und noch etwas: Tief verankerte Sätze lassen sich im Alltag nicht immer leicht erwischen, weil sie sich so selbstverständlich anfühlen. Deshalb findest du am Ende des Kapitels einen Werkzeugkasten mit Übungen, die anders ansetzen, zum Beispiel über innere Bilder. Sie ersetzen die vier Etappen nicht, aber sie können dir einen zweiten Zugang öffnen."
+     "text": "Wichtig zu wissen: Tief verankerte Sätze lassen sich im Alltag nicht immer leicht erwischen. Sie wirken oft unbewusst und sind schwer zu greifen. Deshalb findest du nach den vier Etappen noch ein zweites Werkzeug, das ganz anders ansetzt: Es nutzt deine Vorstellungskraft. Es ersetzt die vier Etappen nicht, kann dir aber einen zweiten Zugang öffnen."
     }
    ],
    "merkzettel": [
@@ -130,16 +90,16 @@
       "Er ändert sich selten durch Überreden, eher durch neue Erfahrungen, die nicht zu ihm passen. Kurz: Erleben schlägt Grübeln.",
       "Dein Weg hat vier Etappen: Wackeln (Satz prüfen, neuen finden), Testen (Mini-Experiment im Alltag), Sammeln (7 Abende Gegenbeweise), Verankern (Wenn-dann-Plan: „Wenn [Situation], dann sage ich mir: [neuer Satz].“).",
       "Dein neuer Satz muss stimmen, nicht glänzen: Glaub ihn dir mindestens zu 6 von 10. Spiegel-Sprüche, die du dir nicht glaubst, helfen vermutlich nicht.",
-      "Im Werkzeugkasten am Ende findest du Übungen mit einem anderen Zugang, etwa über innere Bilder."
+      "Im Zusatztool „Bilderreise: Die 3 Stühle“ findest du eine Übung mit einem anderen Zugang, etwa über innere Bilder."
      ]
     }
    ]
   },
   {
    "id": "werkzeug",
-   "rubrik": "werkzeug",
+   "rubrik": "mindhack",
    "header": "medien/bilder/rubrik/mindhack.webp",
-   "titel": "Dein Werkzeug: In 4 Etappen zum neuen Satz",
+   "titel": "Dein Mind-Hack: Der Satz-Umbau",
    "bloecke": [
     {
      "typ": "absatz",
@@ -158,279 +118,203 @@
       "**Die nächsten 7 Abende:** Etappe 3, deine Mission Alltag (je 1 Minute)",
       "**Tag 7:** Etappe 4 (ca. 10 Minuten)"
      ]
+    }
+   ],
+   "lese": null
+  },
+  {
+   "id": "etappe1",
+   "rubrik": "mindhack",
+   "gruppe": "werkzeug",
+   "header": "medien/bilder/rubrik/mindhack.webp",
+   "titel": "Satz-Umbau: Etappe 1 · Wackeln",
+   "bloecke": [
+    {
+     "typ": "absatz",
+     "text": "**Wofür:** Du bringst deinen alten Satz zum Wackeln und findest einen neuen, den du dir wirklich glauben kannst."
+    },
+    {
+     "typ": "absatz",
+     "text": "**Schritt 1: Dein alter Satz.** Dein Satz aus dem Einstieg steht schon da. Wie wahr fühlt er sich gerade an, von 0 bis 10? Spür kurz nach: Was macht er mit dir, wenn er auftaucht?"
+    },
+    {
+     "typ": "gs",
+     "teil": "e1-alt"
+    },
+    {
+     "typ": "absatz",
+     "text": "**Schritt 2: Fünf Fragen.** Nimm dir für jede einen Moment. Spür nach, bevor du schreibst, und beantworte sie ehrlich. Kurze Stichworte reichen."
+    },
+    {
+     "typ": "gs",
+     "teil": "e1-fragen",
+     "fragen": [
+      {
+       "feld": "dafuer",
+       "text": "Was spricht für den Satz? (Du darfst ehrlich sein. Es geht nicht ums Schönreden.)"
+      },
+      {
+       "feld": "dagegen",
+       "text": "Was spricht dagegen? Auch kleine Dinge zählen."
+      },
+      {
+       "feld": "anders",
+       "text": "Wann war es schon einmal anders?"
+      },
+      {
+       "feld": "freund",
+       "text": "Was würdest du deinem besten Freund oder deiner besten Freundin sagen, wenn er oder sie genau das über sich glauben würde? Und was würde dir ein Mensch sagen, der an dich glaubt?"
+      },
+      {
+       "feld": "herkunft",
+       "text": "Wem gehört dieser Satz eigentlich ursprünglich? Hast du ihn dir selbst ausgesucht, oder hat ihn jemand auf deine Gästeliste geschrieben?"
+      }
+     ]
+    },
+    {
+     "typ": "absatz",
+     "text": "**Hilfreich:** Sprich dich beim Antworten mit deinem Vornamen an, so wie ein Freund mit dir reden würde. „Lukas, das hast du letztes Mal auch hinbekommen.“ Das schafft Abstand."
+    },
+    {
+     "typ": "absatz",
+     "text": "**Schritt 3: Dein neuer Satz.** Formuliere einen Satz, der stimmt und den du dir mindestens zu 6 von 10 glaubst. Ist der Sprung zu groß, nimm einen Zwischenschritt. Formulierungen wie „Ich lerne gerade …“ oder „Ich bin dabei …“ helfen dabei."
+    },
+    {
+     "typ": "tabelle",
+     "kopf": [
+      "Alter Satz",
+      "Zu groß",
+      "Besser"
+     ],
+     "zeilen": [
+      [
+       "Ich bin nicht gut genug.",
+       "Ich bin großartig.",
+       "Ich kann einiges gut, und anderes lerne ich noch."
+      ],
+      [
+       "Ich darf keine Fehler machen.",
+       "Ab jetzt mache ich alles richtig.",
+       "Ich darf mich irren. Ein Fehler sagt etwas über eine Entscheidung, nicht über meinen Wert."
+      ],
+      [
+       "Ich bin kein Prüfungstyp.",
+       "Ich rocke jede Prüfung.",
+       "Ich lerne gerade, in Prüfungen ruhiger zu bleiben."
+      ],
+      [
+       "Ich gehöre nicht dazu.",
+       "Alle mögen mich.",
+       "Es gibt Menschen, bei denen ich willkommen bin."
+      ]
+     ]
+    },
+    {
+     "typ": "gs",
+     "teil": "e1-neu"
+    },
+    {
+     "typ": "absatz",
+     "text": "**Schritt 4: Gegencheck.** Wie wahr fühlt sich dein neuer Satz an, von 0 bis 10? Liegt er unter 6, mach ihn kleiner, bis er passt. Lieber ein ehrlicher kleiner Satz als ein großer, der nicht trägt."
+    },
+    {
+     "typ": "gs",
+     "teil": "e1-check"
     },
     {
      "typ": "akkordeon",
-     "titel": "Etappe 1 · Wackeln: Der Realitäts-Check · ca. 20–30 Min.",
+     "titel": "Warum das wirkt",
      "bloecke": [
       {
        "typ": "absatz",
-       "text": "**Wofür:** Du bringst deinen alten Satz zum Wackeln und findest einen neuen, den du dir wirklich glauben kannst."
+       "text": "Die Fragen stammen aus der kognitiven Verhaltenstherapie (Beck). Sie zeigen dir, dass dein Satz eine Vermutung ist und keine Tatsache. Die Freundes-Frage schafft Abstand zu dir selbst. Die Forschung nennt das Selbst-Distanzierung. Schon wer in Stressmomenten mit sich spricht wie mit einer anderen Person, erlebt weniger Anspannung (Kross et al., 2014)."
       },
       {
        "typ": "absatz",
-       "text": "**Schritt 1: Dein alter Satz.** Schreib ihn wörtlich auf, so wie er in deinem Kopf klingt. Wie wahr fühlt er sich gerade an, von 0 bis 10? Spür kurz nach: Was macht er mit dir, wenn er auftaucht?"
-      },
-      {
-       "typ": "gs",
-       "teil": "e1-alt"
-      },
-      {
-       "typ": "absatz",
-       "text": "**Schritt 2: Fünf Fragen.** Nimm dir für jede einen Moment. Spür nach, bevor du schreibst, und beantworte sie ehrlich. Kurze Stichworte reichen."
-      },
-      {
-       "typ": "gs",
-       "teil": "e1-fragen",
-       "fragen": [
-        {
-         "feld": "dafuer",
-         "text": "Was spricht für den Satz? (Du darfst ehrlich sein. Es geht nicht ums Schönreden.)"
-        },
-        {
-         "feld": "dagegen",
-         "text": "Was spricht dagegen? Auch kleine Dinge zählen."
-        },
-        {
-         "feld": "anders",
-         "text": "Wann war es schon einmal anders?"
-        },
-        {
-         "feld": "freund",
-         "text": "Was würdest du deinem besten Freund oder deiner besten Freundin sagen, wenn er oder sie genau das über sich glauben würde? Und was würde dir ein Mensch sagen, der an dich glaubt?"
-        },
-        {
-         "feld": "herkunft",
-         "text": "Wem gehört dieser Satz eigentlich ursprünglich? Hast du ihn dir selbst ausgesucht, oder hat ihn jemand auf deine Gästeliste geschrieben?"
-        }
-       ]
-      },
-      {
-       "typ": "absatz",
-       "text": "**Hilfreich:** Sprich dich beim Antworten mit deinem Vornamen an, so wie ein Freund mit dir reden würde. „Lukas, das hast du letztes Mal auch hinbekommen.“ Das schafft Abstand."
-      },
-      {
-       "typ": "absatz",
-       "text": "**Schritt 3: Dein neuer Satz.** Formuliere einen Satz, der stimmt und den du dir mindestens zu 6 von 10 glaubst. Ist der Sprung zu groß, nimm einen Zwischenschritt. Formulierungen wie „Ich lerne gerade …“ oder „Ich bin dabei …“ helfen dabei."
-      },
-      {
-       "typ": "tabelle",
-       "kopf": [
-        "Alter Satz",
-        "Zu groß",
-        "Besser"
-       ],
-       "zeilen": [
-        [
-         "Ich bin nicht gut genug.",
-         "Ich bin großartig.",
-         "Ich kann einiges gut, und anderes lerne ich noch."
-        ],
-        [
-         "Ich darf keine Fehler machen.",
-         "Ab jetzt mache ich alles richtig.",
-         "Ich darf mich irren. Ein Fehler sagt etwas über eine Entscheidung, nicht über meinen Wert."
-        ],
-        [
-         "Ich bin kein Prüfungstyp.",
-         "Ich rocke jede Prüfung.",
-         "Ich lerne gerade, in Prüfungen ruhiger zu bleiben."
-        ],
-        [
-         "Ich gehöre nicht dazu.",
-         "Alle mögen mich.",
-         "Es gibt Menschen, bei denen ich willkommen bin."
-        ]
-       ]
-      },
-      {
-       "typ": "gs",
-       "teil": "e1-neu"
-      },
-      {
-       "typ": "absatz",
-       "text": "**Schritt 4: Gegencheck.** Wie wahr fühlt sich dein neuer Satz an, von 0 bis 10? Liegt er unter 6, mach ihn kleiner, bis er passt. Lieber ein ehrlicher kleiner Satz als ein großer, der nicht trägt."
-      },
-      {
-       "typ": "gs",
-       "teil": "e1-check"
-      },
-      {
-       "typ": "akkordeon",
-       "titel": "Warum das wirkt",
-       "bloecke": [
-        {
-         "typ": "absatz",
-         "text": "Die Fragen stammen aus der kognitiven Verhaltenstherapie (Beck). Sie zeigen dir, dass dein Satz eine Vermutung ist und keine Tatsache. Die Freundes-Frage schafft Abstand zu dir selbst. Die Forschung nennt das Selbst-Distanzierung. Schon wer in Stressmomenten mit sich spricht wie mit einer anderen Person, erlebt weniger Anspannung (Kross et al., 2014)."
-        },
-        {
-         "typ": "absatz",
-         "text": "Ehrlich gesagt: Prüfen allein überzeugt vor allem den Kopf. Damit der neue Satz auch im Bauch ankommt, brauchst du Erfahrungen. Dafür sind Etappe 2 und 3 da."
-        }
-       ]
+       "text": "Ehrlich gesagt: Prüfen allein überzeugt vor allem den Kopf. Damit der neue Satz auch im Bauch ankommt, brauchst du Erfahrungen. Dafür sind Etappe 2 und 3 da."
       }
+     ]
+    }
+   ],
+   "lese": null
+  },
+  {
+   "id": "etappe2",
+   "rubrik": "mindhack",
+   "gruppe": "werkzeug",
+   "header": "medien/bilder/rubrik/mindhack.webp",
+   "titel": "Satz-Umbau: Etappe 2 · Testen",
+   "bloecke": [
+    {
+     "typ": "absatz",
+     "text": "**Wofür:** Du prüfst im echten Leben, ob dein alter Satz recht hat. Das ist sehr wahrscheinlich der stärkste Hebel in diesem Kapitel."
+    },
+    {
+     "typ": "absatz",
+     "text": "**Schritt 1: Die Vorhersage.** Was würde dein alter Satz sagen, was passiert, wenn du dich anders verhältst als sonst? Schreib es konkret auf. Wie sicher bist du dir, von 0 bis 10?"
+    },
+    {
+     "typ": "absatz",
+     "text": "**Schritt 2: Dein Experiment.** Such dir eine kleine Situation in den nächsten Tagen, in der dich der alte Satz sonst ausbremst. Klein und machbar schlägt groß und mutig."
+    },
+    {
+     "typ": "tabelle",
+     "kopf": [
+      "Alter Satz",
+      "Mögliches Mini-Experiment"
      ],
-     "id": "etappe1"
+     "zeilen": [
+      [
+       "Ich darf keine Fehler machen.",
+       "Gib eine Aufgabe ab, die zu 80 Prozent fertig ist, statt sie zum dritten Mal zu überarbeiten. Oder triff eine kleine Entscheidung (Essen, Wochenendplan) innerhalb von zwei Minuten und bleib dabei."
+      ],
+      [
+       "Wenn ich Nein sage, mögen sie mich nicht mehr.",
+       "Sag zu einer kleinen Bitte freundlich Nein."
+      ],
+      [
+       "Ich bin nicht interessant.",
+       "Erzähl in der Gruppe eine Kleinigkeit aus deinem Tag."
+      ],
+      [
+       "Ich gehöre nicht dazu.",
+       "Schlag jemandem aus deinem Umfeld (Arbeit, Uni, Verein, Nachbarschaft) etwas Kleines gemeinsam vor, zum Beispiel einen Kaffee oder einen Spaziergang."
+      ]
+     ]
+    },
+    {
+     "typ": "gs",
+     "teil": "e2-plan"
+    },
+    {
+     "typ": "absatz",
+     "text": "**Schritt 3: Mach es, ohne Hintertür.** Lass die kleinen Absicherungen weg, mit denen du dich sonst schützt. Beim Nein: kein langes Rechtfertigen, keine dreifache Entschuldigung. Bei der 80-Prozent-Aufgabe: kein „Sorry, ist noch nicht gut“ vorweg. In der Gruppe: deine Geschichte nicht vorher kleinreden („Ist eh langweilig, aber …“). Warum? Geht es gut aus, glaubt dein Türsteher sonst, nur die Absicherung hätte dich gerettet, und der alte Satz bleibt unangetastet."
+    },
+    {
+     "typ": "absatz",
+     "text": "**Schritt 4: Die Auswertung.** Was ist wirklich passiert? Was davon hatte dein alter Satz vorhergesagt? Was nimmst du mit? Wie wahr fühlt sich der alte Satz jetzt an?"
+    },
+    {
+     "typ": "gs",
+     "teil": "e2-auswertung"
+    },
+    {
+     "typ": "absatz",
+     "text": "**Und wenn es schiefgeht?** Dann lernst du trotzdem etwas. Oft war es weniger schlimm als befürchtet, oder du hast gemerkt, dass du es aushältst. Ein Experiment kann nicht scheitern, es liefert immer Daten."
+    },
+    {
+     "typ": "absatz",
+     "text": "**Deine Grenze:** Nichts, was dich oder andere gefährdet. Fang klein an."
     },
     {
      "typ": "akkordeon",
-     "titel": "Etappe 2 · Testen: Dein Mini-Experiment · 5 Min. planen, dann im Alltag",
+     "titel": "Warum das wirkt",
      "bloecke": [
       {
        "typ": "absatz",
-       "text": "**Wofür:** Du prüfst im echten Leben, ob dein alter Satz recht hat. Das ist sehr wahrscheinlich der stärkste Hebel in diesem Kapitel."
-      },
-      {
-       "typ": "absatz",
-       "text": "**Schritt 1: Die Vorhersage.** Was würde dein alter Satz sagen, was passiert, wenn du dich anders verhältst als sonst? Schreib es konkret auf. Wie sicher bist du dir, von 0 bis 10?"
-      },
-      {
-       "typ": "absatz",
-       "text": "**Schritt 2: Dein Experiment.** Such dir eine kleine Situation in den nächsten Tagen, in der dich der alte Satz sonst ausbremst. Klein und machbar schlägt groß und mutig."
-      },
-      {
-       "typ": "tabelle",
-       "kopf": [
-        "Alter Satz",
-        "Mögliches Mini-Experiment"
-       ],
-       "zeilen": [
-        [
-         "Ich darf keine Fehler machen.",
-         "Gib eine Aufgabe ab, die zu 80 Prozent fertig ist, statt sie zum dritten Mal zu überarbeiten. Oder triff eine kleine Entscheidung (Essen, Wochenendplan) innerhalb von zwei Minuten und bleib dabei."
-        ],
-        [
-         "Wenn ich Nein sage, mögen sie mich nicht mehr.",
-         "Sag zu einer kleinen Bitte freundlich Nein."
-        ],
-        [
-         "Ich bin nicht interessant.",
-         "Erzähl in der Gruppe eine Kleinigkeit aus deinem Tag."
-        ],
-        [
-         "Ich gehöre nicht dazu.",
-         "Schlag jemandem aus deinem Umfeld (Arbeit, Uni, Verein, Nachbarschaft) etwas Kleines gemeinsam vor, zum Beispiel einen Kaffee oder einen Spaziergang."
-        ]
-       ]
-      },
-      {
-       "typ": "gs",
-       "teil": "e2-plan"
-      },
-      {
-       "typ": "absatz",
-       "text": "**Schritt 3: Mach es, ohne Hintertür.** Lass die kleinen Absicherungen weg, mit denen du dich sonst schützt. Beim Nein: kein langes Rechtfertigen, keine dreifache Entschuldigung. Bei der 80-Prozent-Aufgabe: kein „Sorry, ist noch nicht gut“ vorweg. In der Gruppe: deine Geschichte nicht vorher kleinreden („Ist eh langweilig, aber …“). Warum? Geht es gut aus, glaubt dein Türsteher sonst, nur die Absicherung hätte dich gerettet, und der alte Satz bleibt unangetastet."
-      },
-      {
-       "typ": "absatz",
-       "text": "**Schritt 4: Die Auswertung.** Was ist wirklich passiert? Was davon hatte dein alter Satz vorhergesagt? Was nimmst du mit? Wie wahr fühlt sich der alte Satz jetzt an?"
-      },
-      {
-       "typ": "gs",
-       "teil": "e2-auswertung"
-      },
-      {
-       "typ": "absatz",
-       "text": "**Und wenn es schiefgeht?** Dann lernst du trotzdem etwas. Oft war es weniger schlimm als befürchtet, oder du hast gemerkt, dass du es aushältst. Ein Experiment kann nicht scheitern, es liefert immer Daten."
-      },
-      {
-       "typ": "absatz",
-       "text": "**Deine Grenze:** Nichts, was dich oder andere gefährdet. Fang klein an."
-      },
-      {
-       "typ": "akkordeon",
-       "titel": "Warum das wirkt",
-       "bloecke": [
-        {
-         "typ": "absatz",
-         "text": "Solche Verhaltensexperimente sind ein fester Baustein der kognitiven Verhaltenstherapie. Angehende Therapeutinnen und Therapeuten, die sie an sich selbst ausprobiert haben, fanden sie überzeugender für die Veränderung von Überzeugungen als das reine Prüfen auf Papier (Bennett-Levy, 2003). Der Grund ist vermutlich einfach: Wenn dein Gehirn etwas anderes erlebt, als es erwartet hat, muss es nachbessern."
-        }
-       ]
+       "text": "Solche Verhaltensexperimente sind ein fester Baustein der kognitiven Verhaltenstherapie. Angehende Therapeutinnen und Therapeuten, die sie an sich selbst ausprobiert haben, fanden sie überzeugender für die Veränderung von Überzeugungen als das reine Prüfen auf Papier (Bennett-Levy, 2003). Der Grund ist vermutlich einfach: Wenn dein Gehirn etwas anderes erlebt, als es erwartet hat, muss es nachbessern."
       }
-     ],
-     "id": "etappe2"
-    },
-    {
-     "typ": "akkordeon",
-     "titel": "Etappe 3 · Sammeln: 7 Abende, 7 Gegenbeweise · je 1 Min.",
-     "bloecke": [
-      {
-       "typ": "absatz",
-       "text": "Das ist deine Mission Alltag, das nächste Unterkapitel. Nach sieben Abenden kommst du hierher zurück zu Etappe 4."
-      },
-      {
-       "typ": "knopf",
-       "ziel": "#/k/06/mission",
-       "label": "Zur Mission Alltag",
-       "icon": "right"
-      }
-     ],
-     "id": "etappe3"
-    },
-    {
-     "typ": "akkordeon",
-     "titel": "Etappe 4 · Verankern: Dein Satz im Alltag · Tag 7, ca. 10 Min.",
-     "bloecke": [
-      {
-       "typ": "absatz",
-       "text": "**Wofür:** Du siehst, was sich bewegt hat, und sorgst dafür, dass der neue Satz im richtigen Moment da ist."
-      },
-      {
-       "typ": "absatz",
-       "text": "**Schritt 1: Dein Rückblick.** Bewerte beide Sätze noch einmal von 0 bis 10. Wie wahr fühlt sich der alte Satz heute an? Und der neue? Vergleiche mit Tag 1."
-      },
-      {
-       "typ": "gs",
-       "teil": "e4-rueckblick"
-      },
-      {
-       "typ": "absatz",
-       "text": "**Schritt 2: Nachschärfen.** Passt dein neuer Satz noch? Vielleicht darf er jetzt ein Stück größer werden."
-      },
-      {
-       "typ": "gs",
-       "teil": "e4-neu"
-      },
-      {
-       "typ": "absatz",
-       "text": "**Schritt 3: Dein Wenn-dann-Plan.** Überleg dir, in welcher Situation der alte Satz am häufigsten anklopft. Dann legst du fest:"
-      },
-      {
-       "typ": "absatz",
-       "text": "*„Wenn [Situation], dann sage ich mir: [neuer Satz].“*"
-      },
-      {
-       "typ": "absatz",
-       "text": "Zum Beispiel: *„Wenn ich eine Entscheidung vor mir herschiebe, weil sie falsch sein könnte, dann sage ich mir: Ich darf mich irren. Ein Fehler sagt etwas über eine Entscheidung, nicht über meinen Wert.“*"
-      },
-      {
-       "typ": "gs",
-       "teil": "e4-wenndann"
-      },
-      {
-       "typ": "absatz",
-       "text": "**Schritt 4 (wenn du magst): Laut sagen.** Steh auf, richte dich auf und sag deinen neuen Satz einmal laut. Probier aus, ob sich das für dich anders anfühlt als nur im Kopf."
-      },
-      {
-       "typ": "absatz",
-       "text": "**Umgeschrieben?** Wenn du deinen neuen Satz mindestens zu 6 von 10 glaubst und deine Gegenbeweise gesammelt hast, darfst du ihn als „Umgeschrieben“ markieren. Der alte Satz wird vermutlich trotzdem ab und zu anklopfen. Das ist normal. Dann hast du deine Beweisliste und deinen Wenn-dann-Plan."
-      },
-      {
-       "typ": "gs",
-       "teil": "e4-fertig"
-      },
-      {
-       "typ": "akkordeon",
-       "titel": "Warum das wirkt",
-       "bloecke": [
-        {
-         "typ": "absatz",
-         "text": "Wenn-dann-Pläne gehören zu den am besten belegten Werkzeugen, um Vorsätze im Alltag umzusetzen. In einer Auswertung von 94 Studien erreichten Menschen ihre Ziele damit deutlich häufiger (Gollwitzer & Sheeran, 2006). Der Plan nimmt dir die Entscheidung im entscheidenden Moment ab."
-        }
-       ]
-      }
-     ],
-     "id": "etappe4"
+     ]
     }
    ],
    "lese": null
@@ -439,11 +323,12 @@
    "id": "mission",
    "rubrik": "mission",
    "header": "medien/bilder/rubrik/mission-alltag.webp",
-   "titel": "Mission Alltag: 7 Abende, 7 Gegenbeweise",
+   "gruppe": "werkzeug",
+   "titel": "Satz-Umbau: Etappe 3 · Sammeln – deine Mission Alltag",
    "bloecke": [
     {
      "typ": "absatz",
-     "text": "Das ist Etappe 3 deines Weges. Erinnerst du dich an die Farbensuche aus Kapitel 1? Was du suchst, findest du. Bisher hat dein Türsteher nur nach Beweisen für deinen alten Satz gesucht. Ab heute bekommt er einen neuen Suchauftrag."
+     "text": "Das ist deine Mission Alltag für die nächsten 7 Abende. Erinnerst du dich an die Farbensuche aus Kapitel 1? Was du suchst, findest du. Bisher hat dein Türsteher nur nach Beweisen für deinen alten Satz gesucht. Ab heute bekommt er einen neuen Suchauftrag."
     },
     {
      "typ": "absatz",
@@ -456,7 +341,7 @@
       "Jeden Abend schreibst du **einen** Gegenbeweis auf. Etwas, das heute nicht zu deinem alten Satz gepasst hat.",
       "Klein zählt. Ein Stichwort reicht.",
       "Hast du einen Abend verpasst? Mach einfach am nächsten weiter.",
-      "An Tag 7 gehst du zurück zu Etappe 4 unter „Dein Werkzeug“."
+      "An Tag 7 geht es mit Etappe 4 weiter."
      ]
     },
     {
@@ -482,7 +367,7 @@
     },
     {
      "typ": "absatz",
-     "text": "**Dein Satz sitzt besonders tief?** Manche Sätze sind so selbstverständlich, dass du sie im Alltag kaum erwischst. Dann nimm dir zusätzlich eine Übung aus dem Werkzeugkasten am Ende des Kapitels. Sie setzen anders an, zum Beispiel über innere Bilder."
+     "text": "**Dein Satz sitzt besonders tief?** Manche Sätze sind so selbstverständlich, dass du sie im Alltag kaum erwischst. Dann nimm dir zusätzlich das Zusatztool „Bilderreise: Die 3 Stühle“. Es setzt anders an, zum Beispiel über innere Bilder."
     },
     {
      "typ": "akkordeon",
@@ -498,14 +383,83 @@
    "lese": null
   },
   {
-   "id": "werkzeugkasten",
-   "rubrik": "werkzeugkasten",
+   "id": "etappe4",
+   "rubrik": "mindhack",
+   "gruppe": "werkzeug",
    "header": "medien/bilder/rubrik/mindhack.webp",
-   "titel": "Extra: Dein Werkzeugkasten zur Glaubenssatz-Arbeit",
+   "titel": "Satz-Umbau: Etappe 4 · Verankern",
    "bloecke": [
     {
      "typ": "absatz",
-     "text": "Es gibt noch weitere Wege, einen Glaubenssatz umzuwandeln. Hier findest du einen, der ganz anders ansetzt als die vier Etappen: über innere Bilder statt über Worte. Er ergänzt deinen Weg, ersetzt ihn aber nicht. Die Studienlage ist hier dünner als bei den vier Etappen."
+     "text": "**Wofür:** Du siehst, was sich bewegt hat, und sorgst dafür, dass der neue Satz im richtigen Moment da ist."
+    },
+    {
+     "typ": "absatz",
+     "text": "**Schritt 1: Dein Rückblick.** Bewerte beide Sätze noch einmal von 0 bis 10. Wie wahr fühlt sich der alte Satz heute an? Und der neue? Vergleiche mit Tag 1."
+    },
+    {
+     "typ": "gs",
+     "teil": "e4-rueckblick"
+    },
+    {
+     "typ": "absatz",
+     "text": "**Schritt 2: Nachschärfen.** Passt dein neuer Satz noch? Vielleicht darf er jetzt ein Stück größer werden."
+    },
+    {
+     "typ": "gs",
+     "teil": "e4-neu"
+    },
+    {
+     "typ": "absatz",
+     "text": "**Schritt 3: Dein Wenn-dann-Plan.** Überleg dir, in welcher Situation der alte Satz am häufigsten anklopft. Dann legst du fest:"
+    },
+    {
+     "typ": "absatz",
+     "text": "*„Wenn [Situation], dann sage ich mir: [neuer Satz].“*"
+    },
+    {
+     "typ": "absatz",
+     "text": "Zum Beispiel: *„Wenn ich eine Entscheidung vor mir herschiebe, weil sie falsch sein könnte, dann sage ich mir: Ich darf mich irren. Ein Fehler sagt etwas über eine Entscheidung, nicht über meinen Wert.“*"
+    },
+    {
+     "typ": "gs",
+     "teil": "e4-wenndann"
+    },
+    {
+     "typ": "absatz",
+     "text": "**Schritt 4 (wenn du magst): Laut sagen.** Steh auf, richte dich auf und sag deinen neuen Satz einmal laut. Probier aus, ob sich das für dich anders anfühlt als nur im Kopf."
+    },
+    {
+     "typ": "absatz",
+     "text": "**Umgeschrieben?** Wenn du deinen neuen Satz mindestens zu 6 von 10 glaubst und deine Gegenbeweise gesammelt hast, darfst du ihn als „Umgeschrieben“ markieren. Der alte Satz wird vermutlich trotzdem ab und zu anklopfen. Das ist normal. Dann hast du deine Beweisliste und deinen Wenn-dann-Plan."
+    },
+    {
+     "typ": "gs",
+     "teil": "e4-fertig"
+    },
+    {
+     "typ": "akkordeon",
+     "titel": "Warum das wirkt",
+     "bloecke": [
+      {
+       "typ": "absatz",
+       "text": "Wenn-dann-Pläne gehören zu den am besten belegten Werkzeugen, um Vorsätze im Alltag umzusetzen. In einer Auswertung von 94 Studien erreichten Menschen ihre Ziele damit deutlich häufiger (Gollwitzer & Sheeran, 2006). Der Plan nimmt dir die Entscheidung im entscheidenden Moment ab."
+      }
+     ]
+    }
+   ],
+   "lese": null
+  },
+  {
+   "id": "werkzeugkasten",
+   "rubrik": "werkzeugkasten",
+   "header": "medien/bilder/rubrik/mindhack.webp",
+   "gruppe": "werkzeug",
+   "titel": "Zusatztool · Bilderreise: Die 3 Stühle",
+   "bloecke": [
+    {
+     "typ": "absatz",
+     "text": "Dieses Zusatztool setzt ganz anders an als die vier Etappen: über innere Bilder statt über Worte. Es ergänzt deinen Weg, ersetzt ihn aber nicht. Die Studienlage ist hier dünner als bei den vier Etappen."
     },
     {
      "typ": "akkordeon",
@@ -597,6 +551,10 @@
    "header": "medien/bilder/rubrik/quellen.webp",
    "titel": "Quellen & Hintergrund",
    "bloecke": [
+    {
+     "typ": "absatz",
+     "text": "**Hintergrund zum Brain-Fact:** Programme, die Prüfen und Ausprobieren verbinden, stärkten in Studien das Selbstwertgefühl, am deutlichsten über mehrere Wochen (Kolubinski et al., 2018). Ausprobieren überzeugte dabei mehr als reines Nachdenken (Bennett-Levy, 2003). Positive Selbstaussagen, die man sich nicht glaubt, halfen dagegen nicht: Menschen mit wenig Selbstvertrauen fühlten sich danach teils sogar schlechter (Wood et al., 2009), eine Wiederholung fand keinen Schaden, aber auch keinen Nutzen (Flynn & Bordieri, 2020)."
+    },
     {
      "typ": "quelle",
      "text": "Beck, J. S. (2011). *Cognitive behavior therapy: Basics and beyond* (2nd ed.). Guilford Press.",

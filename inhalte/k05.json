@@ -98,7 +98,7 @@
           "bloecke": [
             {
               "typ": "absatz",
-              "text": "Beim Elefanten sitzt die Kette im Kopf. Bei dir sitzt sie an einer Stelle, die du schon kennst: auf der Gästeliste deines Türstehers aus Kapitel 1. Er lässt nur rein, was auf seiner Liste steht. Erinnerst du dich an diesen Morgen? Verschlafen, Tasse runtergefallen, und plötzlich steht „Heute läuft alles schief“ auf der Liste. Ab da passt jede rote Ampel ins Bild. Aber dieser Eintrag hält meist nur einen Tag. Nach einer Nacht Schlaf ist er wieder weg. Wiederholen sich solche Tage, kann aus vielen kleinen Momenten mit der Zeit etwas Festes werden."
+              "text": "Beim Elefanten sitzt die Kette im Kopf. Bei dir auch, genau genommen auf der Gästeliste deines Türstehers aus Kapitel 1. Er lässt nur rein, was auf seiner Liste steht. Erinnerst du dich an diesen Morgen? Verschlafen, Tasse runtergefallen, und plötzlich steht „Heute läuft alles schief“ auf der Liste. Ab da passt jede rote Ampel ins Bild. Aber dieser Eintrag hält meist nur einen Tag. Nach einer Nacht Schlaf ist er wieder weg. Wiederholen sich solche Tage, kann aus vielen kleinen Momenten mit der Zeit etwas Festes werden."
             },
             {
               "typ": "absatz",
@@ -221,6 +221,14 @@
             },
             {
               "typ": "absatz",
+              "text": "Besonders fest wird ein Satz, wenn sich eine Erfahrung wiederholt und niemand da ist, der hilft, sie anders einzuordnen. Wer zum dritten Mal bei einer Präsentation ins Stocken gerät, denkt irgendwann nicht mehr „Das muss ich noch üben“, sondern „Das kann ich nicht“. Wer als Kind oft erlebt hat, dass auf Erwachsene kein Verlass war, folgert vielleicht: „Am Ende muss ich alles allein schaffen.“ Und wenn mehrere Rückschläge kurz hintereinander kommen, wird daraus schnell: „Bei mir geht immer alles schief.“ Jede Wiederholung fühlt sich an wie ein weiterer Beweis."
+            },
+            {
+              "typ": "absatz",
+              "text": "Das heißt aber auch: Solche Sätze wurden gelernt. Und Gelerntes kann sich wieder ändern. Wie das geht, schaust du dir in Kapitel 6 an."
+            },
+            {
+              "typ": "absatz",
               "text": "Und dann ist da noch dein Feed. Er redet jeden Tag mit, und er lernt mit: Wobei du hängen bleibst, davon zeigt er dir mehr. Wer oft bei perfekten Körpern stoppt, bekommt schnell noch mehr davon zu sehen. Viele Glaubenssätze sind genau das: Sätze, die so lange wiederholt wurden, bis sie sich anfühlen wie deine eigenen."
             }
           ]
@@ -297,7 +305,7 @@
         },
         {
           "typ": "absatz",
-          "text": "**Woher sie kommen:** aus Familie, Freundeskreis, Schule und Gesellschaft, aus Religion und Tradition, aus deinem Feed und aus eigenen Erfahrungen, die du damals auf deine Weise gedeutet hast. Was du oft hörst und siehst, fühlt sich wahr an."
+          "text": "**Woher sie kommen:** aus Familie, Freundeskreis, Schule und Gesellschaft, aus Religion und Tradition, aus deinem Feed und aus eigenen Erfahrungen, die du damals auf deine Weise gedeutet hast, besonders wenn sie sich wiederholt haben. Was du oft hörst und siehst, fühlt sich wahr an."
         },
         {
           "typ": "absatz",
