@@ -736,6 +736,52 @@ details.acc.anl .acb .btn{margin:4px 0 10px}
 /* §4 Offline-Dateien löschen */
 #offline .hint.odel{margin:8px 0 0;font-size:.86rem}
 #offline button[disabled]{opacity:.5;cursor:default}
+/* v1.3.52: Kapitel 6 – Tabelle, Glaubenssatz-Arbeit */
+.tab{margin:16px 0;display:grid;gap:10px}
+.tab .tz{background:var(--brand-card-2);border:1px solid var(--brand-line);border-radius:14px;padding:10px 14px}
+.tab .tc{padding:6px 0;border-bottom:1px solid var(--brand-line)} .tab .tc.last{border-bottom:0}
+.tab .tc small{display:block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--brand-text-2)}
+.tab .tc.last small{color:var(--brand-ok)} .tab .tc span{display:block;font-size:.95rem;line-height:1.45}
+.gs{margin:14px 0}
+.gs-box{background:var(--brand-card-2);border:1px solid var(--brand-line-2);border-radius:16px;padding:14px;margin:12px 0}
+.gs-karte{border-color:rgba(249,115,22,.35);background:linear-gradient(180deg,rgba(249,115,22,.08),rgba(249,115,22,0) 70%),var(--brand-card-2)}
+.gs-lbl{display:block;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--brand-accent-soft);margin-bottom:6px}
+.gs-satz{font-family:var(--brand-font-head);font-weight:700;font-size:1.05rem;line-height:1.35;margin:0 0 10px} .gs-satz.gross{font-size:1.2rem}
+.gs-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:.9rem;color:var(--brand-text-2);margin:0 0 12px}
+.gs-meta .pill{background:var(--brand-card);min-height:30px;padding:4px 12px 4px 10px}
+.gs .btn.block{width:100%;margin:8px 0 0} .gs .btn+.btn{margin-top:8px}
+.gs-mini{font-size:.9rem;color:var(--brand-text-2);margin:6px 0} .gs-mini svg.i{width:16px;height:16px;vertical-align:-3px}
+.gs-hint{font-size:.9rem;color:var(--brand-accent-soft);margin:4px 0 8px} .gs-hint svg.i{width:16px;height:16px;vertical-align:-3px}
+.gs-ok{font-size:.88rem;color:var(--brand-ok);margin:4px 0} .gs-ok svg.i{width:16px;height:16px;vertical-align:-3px}
+.gs-fld span{font-size:.92rem;color:var(--brand-text);line-height:1.45} .gs-fld textarea{min-height:76px}
+.gs-reg{margin:6px 0 14px} .gs-rk{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:.92rem}
+.gs-z{font-family:var(--brand-font-head);font-size:1.35rem;color:var(--brand-accent-soft);min-width:1.6em;text-align:right}
+.gs-reg input[type=range]{width:100%;accent-color:var(--brand-accent);height:32px;margin:2px 0 0}
+.gs-sk{display:flex;justify-content:space-between;font-size:.72rem;color:var(--brand-muted);margin-top:-4px}
+.gs-leer{display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:14px;border:1px dashed var(--brand-line-2);margin:12px 0}
+.gs-leer p{margin:0;color:var(--brand-text-2);font-size:.94rem} .gs-leer>svg.i{color:var(--brand-text-2)}
+.gs-wahl{display:grid;gap:8px;margin:8px 0 4px}
+.gs-wahl button{display:block;width:100%;text-align:left;padding:12px 14px;border-radius:12px;background:var(--brand-card);border:1px solid var(--brand-line-2);color:var(--brand-text)}
+.gs-wahl button[aria-pressed=true]{border-color:var(--brand-accent)}
+.gs-wahl .gs-ws{display:block;font-weight:700;line-height:1.35} .gs-wahl small{display:block;color:var(--brand-text-2);font-size:.8rem;margin-top:4px}
+.gs-wahl .chip{padding:1px 8px;font-size:.72rem}
+.gs-kopf{margin:0 0 6px}
+.gs-zaehler{display:flex;align-items:center;gap:6px;margin:4px 0 12px}
+.gs-zaehler span{width:22px;height:22px;border-radius:50%;border:2px solid var(--brand-line-2)}
+.gs-zaehler span.on{background:var(--brand-ok);border-color:var(--brand-ok)}
+.gs-zaehler b{margin-left:8px;font-family:var(--brand-font-head)}
+.gs-gb{list-style:none;padding:0;margin:14px 0 4px;display:grid;gap:8px}
+.gs-gb li{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 8px;padding:8px 4px 8px 12px;border-radius:12px;background:var(--brand-card)}
+.gs-gb small{grid-column:1;color:var(--brand-text-2);font-size:.76rem} .gs-gb span{grid-column:1;font-size:.95rem;line-height:1.4}
+.gs-gb .gs-del{grid-column:2;grid-row:1/3;color:var(--brand-muted)}
+.gs-vn{display:flex;align-items:center;gap:10px;padding:4px 0;font-size:.95rem}
+.gs-vl{flex:1;color:var(--brand-text-2)} .gs-vw{font-family:var(--brand-font-head);font-weight:700;min-width:1.4em;text-align:center} .gs-vw.n{color:var(--brand-ok)}
+.gs-vn svg.i{width:16px;height:16px;color:var(--brand-muted)}
+.gs-done{display:flex;gap:12px;border-color:rgba(125,211,192,.4)} .gs-done>svg.i{color:var(--brand-ok);flex:none;margin-top:3px}
+.gs-done .btn{margin-top:10px;min-height:44px;padding:8px 16px}
+.gs-item{padding:10px 0;border-bottom:1px solid var(--brand-line)} .gs-item p{margin:4px 0} .gs-item small{color:var(--brand-text-2)}
+details.acc.gs-acc{margin:12px 0;background:var(--brand-card)}
+.bl ol.gs-gb,.bl .gs-gb>li{padding-left:0;margin-left:0}.bl .gs-gb>li::before,.bl .gs-gb>li::marker{content:none}
 </style>
 </head>
 <body class="sv-b">
@@ -777,16 +823,18 @@ details.acc.anl .acb .btn{margin:4px 0 10px}
 /* ================================================================
    1. Konstanten, Icons
    ================================================================ */
-const APP_VERSION = '1.3.51';            /* spec/01 – bei jedem Update hochzählen (auch VERSION in sw.js) */
+const APP_VERSION = '1.3.52';            /* spec/01 – bei jedem Update hochzählen (auch VERSION in sw.js) */
 const LS_KEY = 'klarkommen_daten';       /* Skill §2.4: Namensraum ohne Jahreszahl */
 const IDB_NAME = 'klarkommen', IDB_STORE = 'bilder';
-const MEDIEN_CACHE = 'kk-medien-r3';   /* muss zu MEDIEN in sw.js passen */
+const MEDIEN_CACHE = 'kk-medien-r5';   /* muss zu MEDIEN in sw.js passen */
 const RUBRIK = {                         /* spec/00 §2.2 Reihenfolge Einstieg → Quellen */
   einstieg:{label:'Einstieg', icon:'flask'},
   brainfact:{label:'Brain-Fact', icon:'bulb'},
   mindhack:{label:'Mind-Hack', icon:'wrench'},
   werkzeug:{label:'Werkzeug', icon:'wrench', bild:'mindhack'},   /* v1.3.44: k05 – Glaubenssatz-Detektor an der Stelle des Mind-Hacks, goldenes Mind-Hack-Bild */
   mission:{label:'Mission Alltag', icon:'clip'},
+  werkzeugkasten:{label:'Extra', icon:'plusbox'},   /* v1.3.52: k06 – Extra: Dein Werkzeugkasten (nach Mission Alltag) */
+  abschluss:{label:'Ausblick', icon:'compass'},     /* v1.3.52: k06 – „Und danach?“ */
   quellen:{label:'Quellen & Hintergrund', icon:'book'}
 };
 const RUBRIK_BILD = ['einstieg','brainfact','mindhack','mission','quellen'];   /* v1.3.3: goldene Illustrationen, brand/rubrik/ */
@@ -1018,7 +1066,7 @@ function parse(h){
     if(p[2]==='u' && p[3]) return {name:'tbuc', kap:p[1], uc:p[3]};
     if((p[2]==='tool'||p[2]==='t') && p[3]) return {name:'tbtool', kap:p[1], tool:p[3], von:q.u||q.von||null, anker:q.a||null};
     if(p[2]==='alle') return {name:'tballe', kap:p[1], q};
-    return p[2] ? {name:'slide', kap:p[1], slide:p[2]} : {name:'kap', kap:p[1], kat:q.kat||null};   /* spec/07 T6: #/k/07?kat=<id> öffnet diese Kategorie */
+    return p[2] ? {name:'slide', kap:p[1], slide:p[2], anker:q.a||null} : {name:'kap', kap:p[1], kat:q.kat||null};   /* spec/07 T6: #/k/07?kat=<id> öffnet diese Kategorie */
   }
   if(p[0]==='x' && p[1]) return {name:'x', id:p[1], anker:p[2]||null};
   if(p[0]==='einstellungen') return {name:'einstellungen', anker:p[1]||null};   /* v1.3.37: #/einstellungen/anl-update öffnet die Anleitung */
@@ -1066,7 +1114,7 @@ async function route(){
   }catch(e){ console.warn(e); app.innerHTML = `<div class="wrap"><div class="card" style="margin-top:40px"><h2>${ic('warn')} Hier hakt etwas</h2><p class="hint">${esc(e.message||e)}</p><a class="btn" href="#/">Zur Startseite</a></div></div>`; }
   if(r.name==='start' && from.name!=='start' && from.name!=='einstellungen') window.scrollTo(0,lastStartScroll); else if(!(r.name==='slide' && from.name==='slide' && from.slide===r.slide) && !(r.name==='tballe' && from.name==='tballe') && !(from.name==='x' && xRueckScroll(r))) window.scrollTo(0,0);
   if(tbFokus){ const el = document.getElementById(tbFokus); tbFokus = null; if(el){ const bar = document.querySelector('#app .bar'); window.scrollTo(0, Math.max(0, el.getBoundingClientRect().top + window.scrollY - (bar ? bar.getBoundingClientRect().height : 0) - 10)); } }   /* spec/07 T6 */
-  if(r.name==='tbtool' && r.anker){ const el = document.getElementById('h-'+r.anker); if(el){ for(let q=el; q; q=q.parentElement && q.parentElement.closest('details')){ if(q.tagName==='DETAILS') q.open = true; }   /* spec/07 F9: Anker kann in einem Akkordeon liegen */ const bar = document.querySelector('#app .bar'); window.scrollTo(0, Math.max(0, el.getBoundingClientRect().top + window.scrollY - (bar ? bar.getBoundingClientRect().height : 0) - 14)); } }   /* v1.3.4 */
+  if((r.name==='tbtool' || r.name==='slide') && r.anker){ const el = document.getElementById('h-'+r.anker); if(el){ for(let q=el; q; q=q.parentElement && q.parentElement.closest('details')){ if(q.tagName==='DETAILS') q.open = true; }   /* spec/07 F9: Anker kann in einem Akkordeon liegen */ const bar = document.querySelector('#app .bar'); window.scrollTo(0, Math.max(0, el.getBoundingClientRect().top + window.scrollY - (bar ? bar.getBoundingClientRect().height : 0) - 14)); } }   /* v1.3.4 */
   const sc = r.name==='einstellungen' ? (sessionStorageGet('kk_scroll') || r.anker || '') : '';   /* spec/06: 'offline' oder eine Anleitung (anl-…) */
   if(sc){ sessionStorageSet('kk_scroll',''); const o=document.getElementById(sc); if(o){ for(let q=o; q; q=q.parentElement && q.parentElement.closest('details')){ if(q.tagName==='DETAILS') q.open = true; } o.scrollIntoView({block:'start'}); } }
 }
@@ -1235,12 +1283,179 @@ function blocks(arr, ctx){
         const key = `${path}/xl/${b.id}${b.anker?'-'+b.anker:''}`;
         h += `<section class="card lk" data-xk="${esc(key)}"><a class="linkrow" href="${expHref(b)}" data-xtitel="${esc(b.titel||'')}" data-xkey="${esc(key)}"><span class="iconbtn" style="background:var(--brand-card-2)">${ic(b.icon||'search')}</span><span class="k">${esc(b.titel||'')}${b.text?`<small>${esc(b.text)}</small>`:''}</span>${ic('chev')}</a></section>`;
         break; }
+      case 'tabelle': { const K = b.kopf||[];   /* v1.3.52: Tabelle als gestapelte Karten (Handy), Spaltenkopf als Beschriftung */
+        h += `<div class="tab">${(b.zeilen||[]).map(z=>`<div class="tz">${z.map((c,ci)=>`<div class="tc${ci===z.length-1?' last':''}"><small>${esc(K[ci]||'')}</small><span>${inl(c)}</span></div>`).join('')}</div>`).join('')}</div>`; break; }
+      case 'knopf': if(!/^#\//.test(b.ziel||'')) break; h += `<p><a class="btn sec block" href="${esc(b.ziel)}">${b.icon?ic(b.icon)+' ':''}${esc(b.label||'')}</a></p>`; break;   /* v1.3.52: interner Sprung-Knopf */
+      case 'gs': h += gsBlock(b); break;   /* v1.3.52: Kapitel 6 – Glaubenssatz-Arbeit */
       case 'quelle': h += `<div class="quelle">${ic('book')}<div>${inl(b.text)}${b.url?` <a href="${esc(b.url)}" target="_blank" rel="noopener">${ic('ext')}<span class="sr">Link öffnen</span></a>`:''}</div></div>`; break;
       default: console.warn('Unbekannter Blocktyp', b.typ);
     }
   });
   return h;
 }
+/* ================================================================
+   v1.3.52: Kapitel 6 – Glaubenssätze umschreiben (Karte „Dein Satz“, Etappen 1/2/4, Gegenbeweis-Tagebuch)
+   Gleicher Speicher wie der Glaubenssatz-Detektor: kk_glaubenssaetze_v1 (Liste) + kk_glaubenssatz_aktiv (ID).
+   Felder je Eintrag (Notion-Übersicht T06): neuerSatz, neuWahr, pruefung{dafuer,dagegen,anders,freund,herkunft},
+   experimente[{datum,vorhersage,sicherheit,plan,ergebnis,gelernt,altWahrDanach,fertig}], gegenbeweise[{datum,text}],
+   verlauf[{datum,altWahr,neuWahr}], wennDann. Unbekannte Felder bleiben unangetastet (Detektor-norm() behält sie).
+   ================================================================ */
+const GS_KEY = 'kk_glaubenssaetze_v1', GS_AKTIV = 'kk_glaubenssatz_aktiv', GS_STATI = ['Aufgespürt','In Arbeit','Umgeschrieben'];
+const GS_K = '#/k/06';
+let GS_BL = {}, gsUi = {waehlen:false, eigen:false}, gsEntwurf = {}, gsT = null;
+function gsHeute(){ const d = new Date(), z = n=>String(n).padStart(2,'0'); return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`; }
+function gsDat(iso){ const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso||''); return m ? `${m[3]}.${m[2]}.` : ''; }
+function gsRoh(){ try{ const a = JSON.parse(lsGet(GS_KEY)||'[]'); return Array.isArray(a) ? a : []; }catch(e){ return []; } }
+function gsSpeichere(a){ lsSet(GS_KEY, JSON.stringify(a)); }
+function gsAktivId(){ return lsGet(GS_AKTIV) || ''; }
+function gsAktiv(){ const id = gsAktivId(); return id ? (gsRoh().find(e=>e && e.id===id && typeof e.satz==='string') || null) : null; }
+function gsAendere(fn){ const id = gsAktivId(), a = gsRoh(), e = a.find(x=>x && x.id===id); if(!e) return null; fn(e); e.geaendert = gsHeute(); gsSpeichere(a); return e; }
+function gsStatus(e){ const s = e.status==='Verwandelt' ? 'Umgeschrieben' : e.status; return GS_STATI.includes(s) ? s : GS_STATI[0]; }
+function gsZahl(v){ return (typeof v==='number' && isFinite(v)) ? Math.max(0, Math.min(10, Math.round(v))) : null; }
+function gsSortiert(){   /* wie „Meine Glaubenssätze“: nicht umgeschriebene zuerst, Gewichtung absteigend, neuere zuerst */
+  return gsRoh().filter(e=>e && typeof e.satz==='string' && e.satz.trim()).map((e,i)=>({e,i})).sort((x,y)=>{
+    const ux = gsStatus(x.e)==='Umgeschrieben'?1:0, uy = gsStatus(y.e)==='Umgeschrieben'?1:0; if(ux!==uy) return ux-uy;
+    const gx = gsZahl(x.e.gewicht) ?? 5, gy = gsZahl(y.e.gewicht) ?? 5; if(gx!==gy) return gy-gx;
+    const ax = x.e.geaendert||x.e.datum||'', ay = y.e.geaendert||y.e.datum||''; if(ax!==ay) return ax<ay?1:-1;
+    return y.i-x.i; }).map(x=>x.e);
+}
+function gsStart(e){ if(gsStatus(e)==='Aufgespürt') e.status = 'In Arbeit'; }   /* Notion T06: Start von Etappe 1 → „In Arbeit“ */
+function gsVerlaufStart(e){   /* Tag 1 = verlauf[0], wird in Etappe 1 gesetzt; Etappe 4 hängt Rückblicke an */
+  if(!Array.isArray(e.verlauf)) e.verlauf = [];
+  const v0 = e.verlauf[0] || {datum:gsHeute()};
+  v0.altWahr = gsZahl(e.wahr); v0.neuWahr = gsZahl(e.neuWahr); e.verlauf[0] = v0;
+}
+function gsOffen(e){ const x = (e.experimente||[]); for(let i=x.length-1;i>=0;i--) if(x[i] && !x[i].fertig) return x[i]; return null; }
+function gsLetzterNeu(e){ const v = e.verlauf||[]; for(let i=v.length-1;i>=0;i--) if(v[i] && gsZahl(v[i].neuWahr)!==null) return gsZahl(v[i].neuWahr); return gsZahl(e.neuWahr); }
+/* Bausteine */
+const gsQ = t => `„${esc(t)}“`;
+function gsTa(art, feld, wert, label, ph, extra){ return `<label class="fld gs-fld"><span>${label}</span><textarea rows="2" maxlength="600" data-gin="${esc(feld)}" data-art="${art}"${extra||''} placeholder="${esc(ph||'')}">${esc(wert||'')}</textarea></label>`; }
+function gsReg(art, feld, wert, label, extra){ const v = gsZahl(wert);
+  return `<div class="gs-reg"><div class="gs-rk"><span>${label}</span><b class="gs-z">${v===null?'–':v}</b></div><input type="range" min="0" max="10" step="1" value="${v===null?5:v}" data-gin="${esc(feld)}" data-art="${art}"${extra||''} aria-label="${esc(label)}, 0 bis 10"><div class="gs-sk"><span>0</span><span>10</span></div></div>`; }
+function gsKein(){ return `<div class="gs-leer">${ic('info')}<p>Wähle zuerst deinen Satz. Dann werden deine Antworten gespeichert.</p><a class="btn sec" href="${GS_K}/einstieg">Zu „Dein Satz“ ${ic('right')}</a></div>`; }
+function gsKopf(e){ return `<div class="gs-kopf"><span class="gs-lbl">Du arbeitest an</span><p class="gs-satz">${gsQ(e.satz)}</p></div>`; }
+function gsHtml(b){
+  const e = gsAktiv(), t = b.teil;
+  switch(t){
+    case 'satz': return gsSatzHtml(e);
+    case 'e1-alt': return e ? `${gsTa('f','satz',e.satz,'Dein alter Satz, wörtlich','Ich bin …',' data-e1="1"')}${gsReg('f','wahr',e.wahr,'Wie wahr fühlt er sich gerade an?',' data-e1="1"')}` : gsKein();
+    case 'e1-fragen': { const F = b.fragen||[];
+      if(!e) return `<ol>${F.map(f=>`<li>${inl(f.text)}</li>`).join('')}</ol>${gsKein()}`;
+      const p = (e.pruefung && typeof e.pruefung==='object') ? e.pruefung : {};
+      return F.map((f,i)=>gsTa('f','pruefung.'+f.feld,p[f.feld],`<b class="or">${i+1}.</b> ${inl(f.text)}`,'Stichworte reichen',' data-e1="1"')).join(''); }
+    case 'e1-neu': return e ? gsTa('f','neuerSatz',e.neuerSatz,'Dein neuer Satz','Ich lerne gerade …',' data-e1="1"') : '';
+    case 'e1-check': { if(!e) return ''; const n = gsZahl(e.neuWahr);
+      return `${gsReg('f','neuWahr',e.neuWahr,'Wie wahr fühlt sich dein neuer Satz an?',' data-e1="1"')}<p class="gs-hint" data-gs-unter6${n!==null&&n<6?'':' hidden'}>${ic('info')} Unter 6? Mach deinen Satz ein Stück kleiner, bis er passt.</p>${e.neuerSatz?`<p class="gs-ok">${ic('check')} Gespeichert unter „Meine Glaubenssätze“.</p>`:''}`; }
+    case 'e2-plan': { if(!e) return gsKein(); const o = gsOffen(e);
+      if(o) return `<div class="gs-box"><span class="gs-lbl">Dein Experiment${o.datum?` · geplant am ${gsDat(o.datum)}`:''}</span>${o.plan?`<p>${esc(o.plan)}</p>`:''}${o.vorhersage?`<p class="gs-mini"><b>Vorhersage:</b> ${esc(o.vorhersage)}${gsZahl(o.sicherheit)!==null?` (Sicherheit ${gsZahl(o.sicherheit)} von 10)`:''}</p>`:''}<p class="gs-mini">${ic('info')} Die Auswertung machst du unten bei Schritt 4.</p></div>`;
+      const d = gsEntwurf;
+      return `<div class="gs-box">${gsTa('d','vorhersage',d.vorhersage,'Was sagt dein alter Satz voraus?','Wenn ich …, dann …')}${gsReg('d','sicherheit',d.sicherheit??null,'Wie sicher bist du dir?')}${gsTa('d','plan',d.plan,'Dein Mini-Experiment: Was machst du, wann und wo?','Am Donnerstag in der Mittagspause …')}<button type="button" class="btn block" data-gsa="ex-plan">${ic('save')} Experiment speichern</button></div>`; }
+    case 'e2-auswertung': { if(!e) return ''; const o = gsOffen(e), fertig = (e.experimente||[]).filter(x=>x && x.fertig);
+      let h = o ? `<div class="gs-box">${gsTa('f','ex.ergebnis',o.ergebnis,'Was ist wirklich passiert? Was davon hatte dein alter Satz vorhergesagt?','')}${gsTa('f','ex.gelernt',o.gelernt,'Was nimmst du mit?','')}${gsReg('f','ex.altWahrDanach',o.altWahrDanach??null,'Wie wahr fühlt sich der alte Satz jetzt an?')}<button type="button" class="btn block" data-gsa="ex-fertig">${ic('check')} Auswertung speichern</button></div>`
+        : (fertig.length ? '' : `<p class="gs-mini">${ic('info')} Sobald du oben dein Experiment gespeichert hast, wertest du es hier aus.</p>`);
+      if(fertig.length) h += `<details class="acc gs-acc"><summary>${ic('flask')}<span>Deine ausgewerteten Experimente (${fertig.length})</span>${ic('down','chv')}</summary><div class="acb">${fertig.slice().reverse().map(x=>`<div class="gs-item"><small>${gsDat(x.datum)}${gsZahl(x.altWahrDanach)!==null?` · alter Satz danach: ${gsZahl(x.altWahrDanach)} von 10`:''}</small>${x.plan?`<p><b>${esc(x.plan)}</b></p>`:''}${x.ergebnis?`<p>${esc(x.ergebnis)}</p>`:''}${x.gelernt?`<p class="gs-mini">Mitgenommen: ${esc(x.gelernt)}</p>`:''}</div>`).join('')}</div></details>`;
+      if(!o && fertig.length) h += `<p class="gs-mini">${ic('check')} Lust auf ein weiteres Experiment? Oben bei Schritt 2 kannst du das nächste planen.</p>`;
+      return h; }
+    case 'e4-rueckblick': { if(!e) return gsKein(); const v = (e.verlauf||[]).filter(x=>x && typeof x==='object'), v0 = v[0], vl = v.length>1 ? v[v.length-1] : null, nG = (e.gegenbeweise||[]).length, nE = (e.experimente||[]).filter(x=>x&&x.fertig).length;
+      const bal = (l, a, b) => `<div class="gs-vn"><span class="gs-vl">${l}</span><span class="gs-vw">${a===null?'–':a}</span>${ic('right')}<span class="gs-vw n">${b===null?'–':b}</span></div>`;
+      let h = gsKopf(e);
+      h += `<p class="gs-mini">${ic('check')} ${nG} ${nG===1?'Gegenbeweis':'Gegenbeweise'} gesammelt · ${nE} ${nE===1?'Experiment':'Experimente'} ausgewertet</p>`;
+      if(v0) h += `<div class="gs-box"><span class="gs-lbl">Tag 1${v0.datum?` · ${gsDat(v0.datum)}`:''}${vl?` → heute`:''}</span>${bal('Alter Satz', gsZahl(v0.altWahr), vl?gsZahl(vl.altWahr):null)}${bal('Neuer Satz', gsZahl(v0.neuWahr), vl?gsZahl(vl.neuWahr):null)}</div>`;
+      h += `<div class="gs-box">${gsReg('d','rbAlt',gsEntwurf.rbAlt??null,'Alter Satz heute')}${gsReg('d','rbNeu',gsEntwurf.rbNeu??null,'Neuer Satz heute')}<button type="button" class="btn block" data-gsa="rb-ok">${ic('save')} Rückblick speichern</button></div>`;
+      return h; }
+    case 'e4-neu': return e ? gsTa('f','neuerSatz',e.neuerSatz,'Dein neuer Satz','Ich lerne gerade …') : '';
+    case 'e4-wenndann': return e ? gsTa('f','wennDann',e.wennDann,'Dein Wenn-dann-Plan',`Wenn …, dann sage ich mir: ${e.neuerSatz||'…'}`) : '';
+    case 'e4-fertig': { if(!e) return ''; const st = gsStatus(e), n = gsLetzterNeu(e);
+      if(st==='Umgeschrieben') return `<div class="gs-box gs-done">${ic('check')}<div><b>Umgeschrieben.</b><p class="gs-mini">${e.neuerSatz?gsQ(e.neuerSatz):''}</p><a class="btn sec" href="${GS_K}/einstieg" data-gsa="waehlen-go">Nächsten Satz wählen ${ic('right')}</a> <button type="button" class="btn ghost" data-gsa="zurueck-arbeit">Doch noch in Arbeit</button></div></div>`;
+      return `${n!==null&&n<6?`<p class="gs-hint">${ic('info')} Vielleicht braucht dein Satz noch ein paar Beweise.</p>`:''}<button type="button" class="btn block" data-gsa="umgeschrieben">${ic('check')} Als umgeschrieben markieren</button>`; }
+    case 'mission': { if(!e) return gsKein(); const g = (e.gegenbeweise||[]).filter(x=>x && typeof x.text==='string'), n = g.length;
+      let h = `<div class="gs-box">${gsKopf(e)}<div class="gs-zaehler" aria-label="${n} von 7 Gegenbeweisen">${[0,1,2,3,4,5,6].map(i=>`<span class="${i<n?'on':''}"></span>`).join('')}<b>${n} von 7</b></div>`;
+      h += `${gsTa('d','gb',gsEntwurf.gb,'Dein Gegenbeweis von heute','Ein Stichwort reicht')}<button type="button" class="btn block" data-gsa="gb-ok">${ic('save')} Gegenbeweis speichern</button>`;
+      if(n) h += `<ol class="gs-gb">${g.map((x,i)=>`<li><small>Tag ${i+1}${x.datum?` · ${gsDat(x.datum)}`:''}</small><span>${esc(x.text)}</span><button type="button" class="iconbtn gs-del" data-gsa="gb-weg" data-i="${i}" aria-label="Gegenbeweis löschen">${ic('trash')}</button></li>`).join('')}</ol>`;
+      h += n>=7 ? `<a class="btn block" href="${GS_K}/werkzeug?a=etappe4">${n} von 7 geschafft: weiter zu Etappe 4 ${ic('right')}</a>` : `<a class="btn ghost block" href="${GS_K}/werkzeug?a=etappe4">Zu Etappe 4 ${ic('right')}</a>`;
+      return h + `</div>`; }
+  }
+  return '';
+}
+function gsSatzHtml(e){
+  const L = gsSortiert();
+  if(e && !gsUi.waehlen){
+    const st = gsStatus(e), w = gsZahl(e.wahr);
+    return `<div class="gs-box gs-karte"><span class="gs-lbl">Dein Satz</span><p class="gs-satz gross">${gsQ(e.satz)}</p>
+      <div class="gs-meta"><span class="pill ${st==='Umgeschrieben'?'ok':st==='In Arbeit'?'todo':''}"><span class="dot"></span>${esc(st)}</span>${w!==null?`<span>Wie wahr: ${w} von 10</span>`:''}</div>
+      ${e.neuerSatz?`<p class="gs-mini"><b>Neuer Satz:</b> ${gsQ(e.neuerSatz)}</p>`:''}
+      <a class="btn block" href="${GS_K}/werkzeug?a=etappe1">Mit diesem Satz starten ${ic('right')}</a>
+      <button type="button" class="btn ghost block" data-gsa="waehlen">Anderen Satz wählen</button></div>`;
+  }
+  let h = `<div class="gs-box gs-karte"><span class="gs-lbl">Dein Satz</span>`;
+  if(L.length){
+    h += `<p class="gs-mini">Wähle den Satz, mit dem du starten willst:</p><div class="gs-wahl">${L.map(x=>{ const w = gsZahl(x.wahr), st = gsStatus(x), gut = w!==null && w>=4 && w<=7 && st!=='Umgeschrieben';
+      return `<button type="button" data-gsa="setz" data-id="${esc(x.id)}"${x.id===gsAktivId()?' aria-pressed="true"':''}><span class="gs-ws">${gsQ(x.satz)}</span><small>${esc(st)}${w!==null?` · ${w} von 10`:''}${gut?' · <span class="chip">guter Startsatz</span>':''}</small></button>`; }).join('')}</div>`;
+  } else {
+    h += `<p class="gs-mini">Noch kein Satz gespeichert.</p><a class="btn sec block" href="#/x/glaubenssatz-detektor" data-xtitel="Der Glaubenssatz-Detektor" data-xkey="k06/einstieg/gs/detektor">${ic('search')} Zum Glaubenssatz-Detektor</a>`;
+  }
+  if(gsUi.eigen || !L.length) h += `${gsTa('d','eigen',gsEntwurf.eigen,'Dein eigener Satz','Ich bin …')}<button type="button" class="btn block" data-gsa="eigen-ok">${ic('save')} Satz speichern</button>`;
+  else h += `<button type="button" class="btn ghost block" data-gsa="eigen">${ic('edit')} Eigenen Satz eingeben</button>`;
+  if(e) h += `<button type="button" class="btn ghost block" data-gsa="abbrechen">Abbrechen</button>`;
+  return h + `</div>`;
+}
+function gsBlock(b){ GS_BL[b.teil] = b; return `<div class="gs" data-gs="${esc(b.teil)}">${gsHtml(b)}</div>`; }
+function gsRefresh(){ document.querySelectorAll('#app .gs[data-gs]').forEach(el=>{ const b = GS_BL[el.dataset.gs]; if(b) el.innerHTML = gsHtml(b); }); }
+function gsSetF(pfad, v){
+  return gsAendere(e=>{
+    if(pfad.startsWith('pruefung.')){ if(!e.pruefung || typeof e.pruefung!=='object') e.pruefung = {}; e.pruefung[pfad.slice(9)] = v; }
+    else if(pfad.startsWith('ex.')){ const o = gsOffen(e); if(o) o[pfad.slice(3)] = v; }
+    else if(pfad==='satz'){ if(String(v).trim()) e.satz = v; }
+    else e[pfad] = v;
+    if(pfad==='wahr' || pfad==='neuWahr') gsVerlaufStart(e);
+  });
+}
+function gsWert(el){ return el.type==='range' ? parseInt(el.value,10) : el.value; }
+document.addEventListener('input', e=>{
+  const el = e.target.closest && e.target.closest('[data-gin]'); if(!el) return;
+  const f = el.dataset.gin, v = gsWert(el);
+  if(el.type==='range'){ const z = el.closest('.gs-reg'); if(z) z.querySelector('.gs-z').textContent = v; if(f==='neuWahr'){ const hn = el.closest('.gs').querySelector('[data-gs-unter6]'); if(hn) hn.hidden = !(v<6); } }
+  if(el.dataset.art==='d'){ gsEntwurf[f] = v; return; }
+  if(el.type==='range') return;   /* Regler speichern bei change */
+  document.querySelectorAll('#app [data-gin][data-art="f"]').forEach(o=>{ if(o!==el && o.dataset.gin===f) o.value = v; });   /* gleiches Feld zweimal auf der Seite (neuer Satz in Etappe 1 und 4) */
+  clearTimeout(gsT); gsT = setTimeout(()=>{ gsSetF(f, v); if(el.dataset.e1) gsAendere(gsStart); }, 450);
+});
+document.addEventListener('change', e=>{
+  const el = e.target.closest && e.target.closest('[data-gin]'); if(!el || el.dataset.art==='d') return;
+  clearTimeout(gsT); gsSetF(el.dataset.gin, gsWert(el)); if(el.dataset.e1) gsAendere(gsStart);
+});
+document.addEventListener('click', async e=>{
+  const el = e.target.closest('[data-gsa]'); if(!el) return;
+  const a = el.dataset.gsa; const D2 = gsEntwurf;
+  if(a==='waehlen'){ gsUi.waehlen = true; gsUi.eigen = false; }
+  else if(a==='waehlen-go'){ gsUi.waehlen = true; gsUi.keep = true; return; }
+  else if(a==='abbrechen'){ gsUi.waehlen = false; gsUi.eigen = false; }
+  else if(a==='eigen'){ gsUi.eigen = true; }
+  else if(a==='setz'){ lsSet(GS_AKTIV, el.dataset.id); gsUi.waehlen = false; gsUi.eigen = false; toast('Dein Satz für Kapitel 6 ist gewählt.'); }
+  else if(a==='eigen-ok'){ const t = (D2.eigen||'').trim(); if(!t){ toast('Schreib zuerst deinen Satz auf.'); return; }
+    const id = 'g' + Date.now().toString(36) + Math.random().toString(36).slice(2,6), arr = gsRoh();
+    arr.push({id, datum:gsHeute(), geaendert:gsHeute(), modus:'solo', quelle:'eigen', status:'Aufgespürt', cluster:null, situation:'', schlimmstes:'', satz:t, wahr:null, treffer:0, preis:[], preisText:'', gewicht:5, neuerSatz:'', bereiche:[]});
+    gsSpeichere(arr); lsSet(GS_AKTIV, id); D2.eigen = ''; gsUi.waehlen = false; gsUi.eigen = false; toast('Dein Satz ist gespeichert.'); }
+  else if(a==='ex-plan'){ const p = (D2.plan||'').trim(), v = (D2.vorhersage||'').trim(); if(!p && !v){ toast('Schreib zuerst deine Vorhersage oder dein Experiment auf.'); return; }
+    gsAendere(x=>{ if(!Array.isArray(x.experimente)) x.experimente = []; x.experimente.push({datum:gsHeute(), vorhersage:v, sicherheit:gsZahl(D2.sicherheit), plan:p, ergebnis:'', gelernt:'', altWahrDanach:null, fertig:false}); gsStart(x); });
+    D2.vorhersage = D2.plan = ''; D2.sicherheit = null; toast('Experiment gespeichert. Viel Erfolg!'); }
+  else if(a==='ex-fertig'){ const box = el.closest('.gs'); box && box.querySelectorAll('[data-gin]').forEach(i=>{ if(i.dataset.art==='f') gsSetF(i.dataset.gin, gsWert(i)); });
+    gsAendere(x=>{ const o = gsOffen(x); if(!o) return; o.fertig = true; o.datumAuswertung = gsHeute(); if(gsZahl(o.altWahrDanach)!==null) x.wahr = gsZahl(o.altWahrDanach); }); toast('Auswertung gespeichert.'); }
+  else if(a==='rb-ok'){ if(D2.rbAlt==null && D2.rbNeu==null){ toast('Bewerte zuerst beide Sätze.'); return; }
+    gsAendere(x=>{ if(!Array.isArray(x.verlauf) || !x.verlauf.length) gsVerlaufStart(x); const ra = gsZahl(D2.rbAlt), rn = gsZahl(D2.rbNeu);
+      x.verlauf.push({datum:gsHeute(), altWahr:ra, neuWahr:rn}); if(ra!==null) x.wahr = ra; if(rn!==null) x.neuWahr = rn; });
+    D2.rbAlt = D2.rbNeu = null; toast('Rückblick gespeichert.'); }
+  else if(a==='umgeschrieben'){ gsAendere(x=>{ x.status = 'Umgeschrieben'; }); toast('Als umgeschrieben markiert.'); }
+  else if(a==='zurueck-arbeit'){ gsAendere(x=>{ x.status = 'In Arbeit'; }); }
+  else if(a==='gb-ok'){ const t = (D2.gb||'').trim(); if(!t){ toast('Schreib zuerst deinen Gegenbeweis auf.'); return; }
+    gsAendere(x=>{ if(!Array.isArray(x.gegenbeweise)) x.gegenbeweise = []; x.gegenbeweise.push({datum:gsHeute(), text:t}); gsStart(x); });
+    D2.gb = ''; const n = ((gsAktiv()||{}).gegenbeweise||[]).length; toast(n>=7 ? `${n} Gegenbeweise. Zeit für Etappe 4!` : `Gegenbeweis ${n} von 7 gespeichert.`); }
+  else if(a==='gb-weg'){ if(!(await ask('Gegenbeweis löschen?','Dieser Eintrag wird auf diesem Gerät gelöscht.','Löschen'))) return;
+    const i = parseInt(el.dataset.i,10); gsAendere(x=>{ if(Array.isArray(x.gegenbeweise)) x.gegenbeweise.splice(i,1); }); }
+  else return;
+  gsRefresh();
+});
+
 /* spec/01 §C.5 – Audio-Karte */
 function audioCard(b){
   const art = AUDIO_ART[b.art] || 'Audio';
@@ -1281,6 +1496,7 @@ async function renderSlide(app, r){
   document.title = `${s.titel} · ${titel()}`;
   const segs = `<nav class="segs" aria-label="Etappen">${S.map((x,j)=>`<a href="#/k/${kapRouteId(k)}/${encodeURIComponent(x.id)}" data-rep="1" data-sid="${esc(x.id)}" class="${j===i?'cur':(D.gelesen[sKey(k,x)]?'r':'')}" aria-label="${esc(x.titel)}"></a>`).join('')}</nav>`;
   const ctx = {k, s, path:`${k.id}/${s.id}`};
+  GS_BL = {}; if(!gsUi.keep){ gsUi.waehlen = false; gsUi.eigen = false; } gsUi.keep = false;   /* v1.3.52 */
   let html = `<div class="view">${bar(`<span class="st2"><b>${esc(rb.label)}</b><small>${k.nr?`Kapitel ${k.nr}`:'Bonus'} · Teil ${i+1} von ${S.length}</small></span>`, segs)}
     <div class="shead"><img src="${esc(s.header||k.cover)}" alt=""></div>
     <article class="wrap slide" id="slide"><div class="rubrik">${rubIcon(s.rubrik,32)} ${esc(rb.label)}</div><h1>${esc(s.titel)}</h1>
@@ -1289,7 +1505,7 @@ async function renderSlide(app, r){
   if(s.lese && s.lese.length) html += `<details class="acc lese vv"><summary>${ic('book')}<span>Lieber lesen statt hören?</span>${ic('down','chv')}</summary><div class="acb bl">${blocks(s.lese, {...ctx, path:ctx.path+'/lese', lese:true})}</div></details>`;
   if(s.merkzettel && s.merkzettel.length) html += `<details class="acc merk vv"><summary>${ic('bulb')}<span>Merkzettel</span>${ic('down','chv')}</summary><div class="acb bl">${blocks(s.merkzettel, {...ctx, path:ctx.path+'/merk'})}</div></details>`;   /* v1.3.22: BrainFact-Reihenfolge Teaser → Podcast → „Lieber lesen statt hören?“ → Merkzettel (zugeklappt), Feld `merkzettel`; v1.3.25: Umbenennung zu Merkzettel, neues Feld `nach` (Blöcke nach dem Merkzettel) */
   if(s.nach && s.nach.length) html += `<div class="bl">${blocks(s.nach, {...ctx, path:ctx.path+'/nach'})}</div>`;   /* v1.3.25: Karten nach dem Merkzettel (k03: Kreislauf) */
-  if(s.rubrik==='mission' && next){   /* v1.3.9: Wahl schon am Ende von „Mission Alltag“ – primär nächstes Kapitel (wie auf dem Quellen-Slide), sekundär Quellen */
+  if(s.rubrik==='mission' && next && next.rubrik==='quellen'){   /* v1.3.52: nur wenn danach die Quellen kommen (k06: danach Extra) · v1.3.9: Wahl schon am Ende von „Mission Alltag“ – primär nächstes Kapitel (wie auf dem Quellen-Slide), sekundär Quellen */
     html += naechstWeiter(k, true);
     html += `<a class="btn ghost block sek" href="#/k/${kapRouteId(k)}/${encodeURIComponent(next.id)}" data-rep="1">Zu den ${esc((RUBRIK[next.rubrik]||{}).label||next.titel)} ${ic('right')}</a>`;
   }
@@ -2256,7 +2472,10 @@ document.addEventListener('click', e=>{
 });
 window.addEventListener('hashchange', route);
 /* Experiment-iframe: postMessage {kk:'zurueck'} schließt das Overlay */
-window.addEventListener('message', e=>{ if(e.origin!==location.origin) return; if(e.data && e.data.kk==='zurueck' && curRoute.name==='x') xSchliessen(); });
+window.addEventListener('message', e=>{ if(e.origin!==location.origin) return; if(e.data && e.data.kk==='zurueck' && curRoute.name==='x') xSchliessen();
+  /* v1.3.52: Detektor → „Kapitel 6: diesen Satz ins Wanken bringen“ springt direkt zu Kapitel 6 (gesperrt → Sperr-Hinweis) */
+  if(e.data && e.data.kk==='nav' && curRoute.name==='x' && typeof e.data.ziel==='string'){ const m = /^#\/k\/(\d+)\/[a-z0-9-]+(\?a=[a-z0-9-]+)?$/.exec(e.data.ziel); const k = m && kapFromRoute(m[1]); if(!k) return;
+    if(kapFrei(k)){ sessionStorageSet('kk_xkey',''); location.replace(e.data.ziel); } else { xSchliessen(); setTimeout(()=>openSperre(k), 400); } } });
 /* Skill §3: FAB verdeckt beim Lesen keine Bedienelemente – beim Runterscrollen ausblenden, beim Hochscrollen/am Ende zeigen */
 let lastY = 0;
 window.addEventListener('scroll', ()=>{ const y = window.scrollY, f = document.getElementById('fab'); const atEnd = innerHeight + y >= document.documentElement.scrollHeight - 40;

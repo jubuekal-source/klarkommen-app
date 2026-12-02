@@ -71,7 +71,8 @@
    "phase": "Blockaden lösen",
    "status": "gesperrt",
    "typ": "slides",
-   "cover": "medien/bilder/cover/k06.webp"
+   "cover": "medien/bilder/cover/k06.webp",
+   "inhalt": "inhalte/k06.json"
   },
   {
    "id": "k07",

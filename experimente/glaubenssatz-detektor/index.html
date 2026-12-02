@@ -500,7 +500,14 @@ function norm(e){
     preisText: str(e.preisText),
     gewicht: (typeof e.gewicht === 'number' && isFinite(e.gewicht)) ? Math.max(0, Math.min(10, Math.round(e.gewicht))) : 5,
     neuerSatz: str(e.neuerSatz),
-    bereiche: Array.isArray(e.bereiche) ? e.bereiche : []
+    bereiche: Array.isArray(e.bereiche) ? e.bereiche : [],
+    /* v1.3.52: Felder aus Kapitel 6 (4 Etappen, Mission) – müssen hier erhalten bleiben, sonst gehen sie beim nächsten Speichern über den Detektor verloren */
+    neuWahr: (typeof e.neuWahr === 'number' && isFinite(e.neuWahr)) ? Math.max(0, Math.min(10, Math.round(e.neuWahr))) : null,
+    pruefung: (function(p){ p = (p && typeof p === 'object') ? p : {}; return { dafuer:str(p.dafuer), dagegen:str(p.dagegen), anders:str(p.anders), freund:str(p.freund), herkunft:str(p.herkunft) }; })(e.pruefung),
+    experimente: Array.isArray(e.experimente) ? e.experimente.filter(function(x){ return x && typeof x === 'object'; }) : [],
+    gegenbeweise: Array.isArray(e.gegenbeweise) ? e.gegenbeweise.filter(function(x){ return x && typeof x === 'object' && typeof x.text === 'string'; }) : [],
+    verlauf: Array.isArray(e.verlauf) ? e.verlauf.filter(function(x){ return x && typeof x === 'object'; }) : [],
+    wennDann: str(e.wennDann)
   };
 }
 function eintraege(){
@@ -1254,12 +1261,19 @@ function speichereAktuellen(){
     situation: S.situation ? S.situation.text : '', schlimmstes: S.schlimmstes, satz: S.satz, wahr: S.wahr, treffer: 0,
     preis: angekreuzt(), preisText: S.preisText, gewicht: alt ? alt.gewicht : S.gewicht, neuerSatz: alt ? alt.neuerSatz : ''
   };
+  if (alt) ['neuWahr','pruefung','experimente','gegenbeweise','verlauf','wennDann'].forEach(function(k){ e[k] = alt[k]; });   /* v1.3.52: Kapitel-6-Felder behalten */
   S.entryId = e.id;
   ersetzeEintrag(norm(e));
 }
+/* v1.3.52: Kapitel 6 ist da – Satz merken, Hinweis zeigen und direkt zu Kapitel 6, „Dein Werkzeug“ (Etappe 1) springen */
+var K6_ZIEL = '#/k/06/werkzeug?a=etappe1';
 function k6Setzen(id, box){
   merkeAktiv(id);
-  if (box) box.zeige('Kapitel 6 startet später genau mit diesem Satz.');
+  if (box) box.zeige('Kapitel 6 startet mit diesem Satz.');
+  setTimeout(function(){
+    if (window.parent !== window) parent.postMessage({ kk:'nav', ziel:K6_ZIEL }, '*');
+    else location.href = '../../' + K6_ZIEL;
+  }, 1200);
 }
 
 /* Regler "Wie dringend will ich das ändern?" (Gewichtung 0 bis 10), geteilt von Abschluss, Detail und Bearbeiten */
@@ -1341,6 +1355,11 @@ function exportText(list){
     L.push('Kategorie: ' + katName(e));
     L.push('Gewichtung: ' + e.gewicht + ' von 10');
     if (e.neuerSatz) L.push('Neuer Satz: „' + e.neuerSatz + '“');
+    if (e.wennDann) L.push('Wenn-dann-Plan: ' + e.wennDann);   /* v1.3.52 */
+    if (e.gegenbeweise.length){
+      L.push('Gegenbeweise:');
+      e.gegenbeweise.forEach(function(g){ L.push('- ' + (g.datum ? fmtDatum(g.datum) + ': ' : '') + g.text); });
+    }
     if (e.preis.length){
       L.push('Was er mich kostet:');
       e.preis.forEach(function(p){ L.push('- ' + p); });
