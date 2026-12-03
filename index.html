@@ -170,7 +170,9 @@ svg.i.f{fill:currentColor;stroke:none}
 .kmeta svg.i{width:18px;height:18px}
 .chip{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(249,115,22,.12);color:var(--brand-accent-soft);border:1px solid rgba(249,115,22,.28)}
 .etappen{list-style:none;margin:26px 0 8px;padding:0;position:relative}
-.etappen::before{content:"";position:absolute;left:23px;top:30px;bottom:30px;width:2px;background:linear-gradient(var(--brand-line-2),var(--brand-line-2))}
+/* v1.3.55: roter Faden als SVG (fadenZeichnen), verbindet Kreismitten; bei Gruppen gerundeter Abzweig */
+.etappen svg.faden{position:absolute;left:0;top:0;pointer-events:none;z-index:0;overflow:visible}
+.etappen svg.faden path{fill:none;stroke:var(--brand-line-2);stroke-width:2;stroke-linecap:round}
 .etappe{position:relative;margin:0 0 10px}
 .etappe a{display:flex;align-items:center;gap:14px;padding:12px 12px 12px 0;text-decoration:none;color:inherit;border-radius:16px}
 .etappe a:active{background:rgba(255,255,255,.03)}
@@ -183,15 +185,14 @@ svg.i.f{fill:currentColor;stroke:none}
 .etappe .ok{color:var(--brand-ok);display:flex}
 .etappe .chev{color:var(--brand-muted)}
 /* v1.3.53: Slides mit Feld "gruppe" eingerückt (Gliederung), kein Rund-Icon, kleinere Schrift */
-.etappe.sub{margin:0 0 4px 62px}
-.etappe.sub a{gap:10px;padding:8px 12px 8px 12px;border-left:2px solid var(--brand-line-2);border-radius:0 12px 12px 0}
-.etappe.sub.r a{border-left-color:rgba(125,211,192,.45)}
-.etappe.sub.next a{border-left-color:var(--brand-accent)}
+.etappe.sub{margin:0 0 6px 40px}   /* v1.3.55: Etappen mit kleinem Zahlenkreis (Kreismitte 57 px), Faden statt Randlinie */
+.etappe.sub a{gap:12px;padding:8px 12px 8px 0}
 .etappe.sub .rb{display:none}
-.etappe.sub .tt{font-size:.94rem;margin-top:0}
+.etappe.sub .tt{font-size:.98rem;margin-top:0}
 .etappe.sub.next .tt{color:var(--brand-accent-soft)}
-.etappe.sub .ic{width:28px;height:28px;border:0;background:none;box-shadow:none}
-.etappe.sub .ic img.rbi{width:22px;height:22px}
+.etappe.sub .ic.nr{width:34px;height:34px;font-family:var(--brand-font-head);font-weight:700;font-size:1rem;line-height:1;color:#e2b45f;background:var(--brand-card);border:1.5px solid rgba(226,180,95,.55)}
+.etappe.sub.r .ic.nr{background:#163834;border-color:rgba(125,211,192,.45);color:#e2b45f}
+.etappe.sub.next .ic.nr{background:var(--brand-card);border-color:var(--brand-accent);color:var(--brand-accent-soft);box-shadow:0 0 0 4px rgba(249,115,22,.14)}
 
 /* ===== Slide – spec/01 §C.5 ===== */
 .shead{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:16/8;max-height:52vh;width:100%}
@@ -865,7 +866,7 @@ details.acc.gs-acc{margin:12px 0;background:var(--brand-card)}
 /* ================================================================
    1. Konstanten, Icons
    ================================================================ */
-const APP_VERSION = '1.3.54';            /* spec/01 – bei jedem Update hochzählen (auch VERSION in sw.js) */
+const APP_VERSION = '1.3.58';            /* spec/01 – bei jedem Update hochzählen (auch VERSION in sw.js) */
 const LS_KEY = 'klarkommen_daten';       /* Skill §2.4: Namensraum ohne Jahreszahl */
 const IDB_NAME = 'klarkommen', IDB_STORE = 'bilder';
 const MEDIEN_CACHE = 'kk-medien-r5';   /* muss zu MEDIEN in sw.js passen */
@@ -875,7 +876,7 @@ const RUBRIK = {                         /* spec/00 §2.2 Reihenfolge Einstieg �
   mindhack:{label:'Mind-Hack', icon:'wrench'},
   werkzeug:{label:'Werkzeug', icon:'wrench', bild:'mindhack'},   /* v1.3.44: k05 – Glaubenssatz-Detektor an der Stelle des Mind-Hacks, goldenes Mind-Hack-Bild */
   mission:{label:'Mission Alltag', icon:'clip'},
-  werkzeugkasten:{label:'Extra', icon:'plusbox'},   /* v1.3.52: k06 – Extra: Dein Werkzeugkasten (nach Mission Alltag) */
+  werkzeugkasten:{label:'Zusatztool', icon:'plusbox'},   /* v1.3.52: k06 – Extra: Dein Werkzeugkasten (nach Mission Alltag) */
   abschluss:{label:'Ausblick', icon:'compass'},     /* v1.3.52: k06 – „Und danach?“ */
   quellen:{label:'Quellen & Hintergrund', icon:'book'}
 };
@@ -887,7 +888,7 @@ function rubIcon(key, px){
   return ic(rb ? rb.icon : 'chev');
 }
 /* v1.3.53: Slide-Feld "icon" überschreibt das Rubrik-Icon (z. B. k06 Einstieg: "klemmbrett" → brand/rubrik/rubrik-klemmbrett.webp); überall statt rubIcon(s.rubrik,…) nutzen */
-const SLIDE_ICON = ['klemmbrett'];
+const SLIDE_ICON = ['klemmbrett','schluessel'];   /* v1.3.55: schluessel = k06 Zusatztool (v1.3.57: g116) */
 function slideIcon(s, px){
   if(s && s.icon && SLIDE_ICON.includes(s.icon)) return `<img class="rbi" src="brand/rubrik/rubrik-${s.icon}.webp" width="${px}" height="${px}" alt="" decoding="async">`;
   return rubIcon(s && s.rubrik, px);
@@ -1257,6 +1258,31 @@ function progHtml(){
 /* spec/00 §2.2 – nächstes freies Kapitel */
 /* v1.3.48: immer das direkt folgende Kapitel (auch gesperrt, dann öffnet die Karte das Sperr-Sheet wie in der Übersicht); der unnummerierte Bonus am Ende zählt nur, wenn frei */
 function naechstesKapitel(k){ const i = KAP.indexOf(k); const n = KAP[i+1]; return (n && (n.nr || kapFrei(n))) ? n : null; }
+/* v1.3.55: roter Faden der Kapitelübersicht. Verbindet die Kreise (.ic) der Einträge; wechselt die Spalte (Gruppe), läuft er mit gerundeten Ecken hinüber. Neu bei Größenänderung (Umbruch, Schrift). */
+let fadenRO = null;
+function fadenZeichnen(ol){
+  if(!ol || !ol.isConnected) return;
+  const o = ol.getBoundingClientRect(); if(!o.width) return;
+  const cs = [...ol.querySelectorAll(':scope > li .ic')].map(e=>{ const b=e.getBoundingClientRect(); return {x:Math.round(b.left+b.width/2-o.left)+.5, t:b.top-o.top, b:b.bottom-o.top}; });
+  let d = '';
+  for(let i=0;i<cs.length-1;i++){
+    const a=cs[i], n=cs[i+1]; if(n.t <= a.b) continue;
+    if(Math.abs(a.x-n.x) < 1){ d += `M${a.x} ${a.b}V${n.t}`; continue; }
+    const ym=(a.b+n.t)/2, dir=n.x>a.x?1:-1, r=Math.max(0,Math.min(10,(n.t-a.b)/2-1,Math.abs(n.x-a.x)/2));
+    d += `M${a.x} ${a.b}V${ym-r}Q${a.x} ${ym} ${a.x+dir*r} ${ym}H${n.x-dir*r}Q${n.x} ${ym} ${n.x} ${ym+r}V${n.t}`;
+  }
+  let svg = ol.querySelector(':scope > svg.faden');
+  if(!svg){ svg = document.createElementNS('http://www.w3.org/2000/svg','svg'); svg.setAttribute('class','faden'); svg.setAttribute('aria-hidden','true'); svg.appendChild(document.createElementNS('http://www.w3.org/2000/svg','path')); ol.prepend(svg); }
+  svg.setAttribute('width', Math.ceil(o.width)); svg.setAttribute('height', Math.ceil(o.height));
+  svg.firstChild.setAttribute('d', d);
+}
+function fadenStart(app){
+  const ol = app.querySelector('ol.etappen'); if(fadenRO){ fadenRO.disconnect(); fadenRO=null; }
+  if(!ol) return;
+  fadenZeichnen(ol);
+  if('ResizeObserver' in window){ fadenRO = new ResizeObserver(()=>fadenZeichnen(ol)); fadenRO.observe(ol); }
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=>fadenZeichnen(ol));
+}
 /* spec/01 §C.4 – Kapitelseite */
 async function renderKapitel(app, r){
   const k = kapFromRoute(r.kap);
@@ -1282,13 +1308,14 @@ async function renderKapitel(app, r){
     const rd = !!D.gelesen[sKey(k,s)]; const nx = !rd && ziel && s.id===ziel.id;
     const rb = RUBRIK[s.rubrik] || {label:s.rubrik, icon:'chev'};
     const sub = !!s.gruppe;   /* v1.3.53: Feld "gruppe" = eingerückt unter dem Eltern-Slide; ohne Rund-Icon, nur Mission behält ein kleines Icon */
-    const icon = sub ? (s.rubrik==='mission' ? `<span class="ic img">${slideIcon(s,22)}</span>` : '') : `<span class="ic${(s.icon||RUBRIK_BILD.includes(s.rubrik))?' img':''}">${slideIcon(s,36)}</span>`;
+    const icon = sub ? (s.nr ? `<span class="ic nr" aria-hidden="true">${esc(String(s.nr))}</span>` : '') : `<span class="ic${(s.icon||RUBRIK_BILD.includes(s.rubrik))?' img':''}">${slideIcon(s,36)}</span>`;
     html += `<li class="etappe${sub?' sub':''}${rd?' r':''}${nx?' next':''}"><a href="#/k/${kapRouteId(k)}/${encodeURIComponent(s.id)}">${icon}<span class="txt"><span class="rb">${esc(rb.label)}</span><div class="tt">${esc(s.titel)}</div></span>${rd?`<span class="ok" aria-label="gelesen">${ic('check')}</span>`:`<span class="chev">${ic('chev')}</span>`}</a></li>`;
   }
   html += `</ol>`;
   if(f.r>0 || D.letzte[k.id] || Object.keys(D.checks).some(x=>x.startsWith(k.id+'/'))) html += `<p class="kreset"><button type="button" data-act="kap-reset" data-kap="${k.id}">Fortschritt dieses Kapitels zurücksetzen</button></p>`;
   html += `${I.fehler?`<div class="call wichtig">${ic('warn')}<p>Der Inhalt dieses Kapitels konnte nicht geladen werden. Bist du offline? Dann einmal mit Internet öffnen.</p></div>`:''}</div>${footer()}</div>`;
   app.innerHTML = html;
+  fadenStart(app);
 }
 /* Weiter-Karte am Kapitelende */
 function naechstWeiter(k, fertig){

@@ -90,7 +90,7 @@
       "Er ändert sich selten durch Überreden, eher durch neue Erfahrungen, die nicht zu ihm passen. Kurz: Erleben schlägt Grübeln.",
       "Dein Weg hat vier Etappen: Wackeln (Satz prüfen, neuen finden), Testen (Mini-Experiment im Alltag), Sammeln (7 Abende Gegenbeweise), Verankern (Wenn-dann-Plan: „Wenn [Situation], dann sage ich mir: [neuer Satz].“).",
       "Dein neuer Satz muss stimmen, nicht glänzen: Glaub ihn dir mindestens zu 6 von 10. Spiegel-Sprüche, die du dir nicht glaubst, helfen vermutlich nicht.",
-      "Im Zusatztool „Bilderreise: Die 3 Stühle“ findest du eine Übung mit einem anderen Zugang, etwa über innere Bilder."
+      "Im Zusatztool „Die drei Stühle“ findest du eine Übung mit einem anderen Zugang, etwa über innere Bilder."
      ]
     }
    ]
@@ -99,7 +99,7 @@
    "id": "werkzeug",
    "rubrik": "mindhack",
    "header": "medien/bilder/rubrik/mindhack.webp",
-   "titel": "Dein Mind-Hack: Der Satz-Umbau",
+   "titel": "Dein Mind-Hack: Der Satzumbau in 4 Etappen",
    "bloecke": [
     {
      "typ": "absatz",
@@ -126,8 +126,9 @@
    "id": "etappe1",
    "rubrik": "mindhack",
    "gruppe": "werkzeug",
+   "nr": 1,
    "header": "medien/bilder/rubrik/mindhack.webp",
-   "titel": "Satz-Umbau: Etappe 1 · Wackeln",
+   "titel": "Etappe 1 · Wackeln",
    "bloecke": [
     {
      "typ": "absatz",
@@ -242,8 +243,9 @@
    "id": "etappe2",
    "rubrik": "mindhack",
    "gruppe": "werkzeug",
+   "nr": 2,
    "header": "medien/bilder/rubrik/mindhack.webp",
-   "titel": "Satz-Umbau: Etappe 2 · Testen",
+   "titel": "Etappe 2 · Testen",
    "bloecke": [
     {
      "typ": "absatz",
@@ -324,7 +326,8 @@
    "rubrik": "mission",
    "header": "medien/bilder/rubrik/mission-alltag.webp",
    "gruppe": "werkzeug",
-   "titel": "Satz-Umbau: Etappe 3 · Sammeln – deine Mission Alltag",
+   "nr": 3,
+   "titel": "Etappe 3 · Sammeln – deine Mission Alltag",
    "bloecke": [
     {
      "typ": "absatz",
@@ -367,7 +370,7 @@
     },
     {
      "typ": "absatz",
-     "text": "**Dein Satz sitzt besonders tief?** Manche Sätze sind so selbstverständlich, dass du sie im Alltag kaum erwischst. Dann nimm dir zusätzlich das Zusatztool „Bilderreise: Die 3 Stühle“. Es setzt anders an, zum Beispiel über innere Bilder."
+     "text": "**Dein Satz sitzt besonders tief?** Manche Sätze sind so selbstverständlich, dass du sie im Alltag kaum erwischst. Dann nimm dir zusätzlich das Zusatztool „Die drei Stühle“. Es setzt anders an, zum Beispiel über innere Bilder."
     },
     {
      "typ": "akkordeon",
@@ -386,8 +389,9 @@
    "id": "etappe4",
    "rubrik": "mindhack",
    "gruppe": "werkzeug",
+   "nr": 4,
    "header": "medien/bilder/rubrik/mindhack.webp",
-   "titel": "Satz-Umbau: Etappe 4 · Verankern",
+   "titel": "Etappe 4 · Verankern",
    "bloecke": [
     {
      "typ": "absatz",
@@ -454,8 +458,8 @@
    "id": "werkzeugkasten",
    "rubrik": "werkzeugkasten",
    "header": "medien/bilder/rubrik/mindhack.webp",
-   "gruppe": "werkzeug",
-   "titel": "Zusatztool · Bilderreise: Die 3 Stühle",
+   "icon": "schluessel",
+   "titel": "Die drei Stühle: Innere Bilder für neue Überzeugungen",
    "bloecke": [
     {
      "typ": "absatz",
