@@ -1,5 +1,5 @@
 {
-  "version": 26,
+  "version": 27,
   "dateien": [
     {
       "id": "k01-5sinne-shift",
@@ -551,6 +551,22 @@
       "bytes": 34884,
       "typ": "bild",
       "kapitel": "k06",
+      "dauer": null
+    },
+    {
+      "id": "bilder/k06/etappen-kopf",
+      "pfad": "medien/bilder/k06/etappen-kopf.webp",
+      "bytes": 69204,
+      "typ": "bild",
+      "kapitel": "k06",
+      "dauer": null
+    },
+    {
+      "id": "bilder/rubrik/zusatztool",
+      "pfad": "medien/bilder/rubrik/zusatztool.webp",
+      "bytes": 76796,
+      "typ": "bild",
+      "kapitel": null,
       "dauer": null
     }
   ]

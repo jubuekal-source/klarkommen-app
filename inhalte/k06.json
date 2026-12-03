@@ -127,7 +127,7 @@
    "rubrik": "mindhack",
    "gruppe": "werkzeug",
    "nr": 1,
-   "header": "medien/bilder/rubrik/mindhack.webp",
+   "header": "medien/bilder/k06/etappen-kopf.webp",
    "titel": "Etappe 1 · Wackeln",
    "bloecke": [
     {
@@ -244,7 +244,7 @@
    "rubrik": "mindhack",
    "gruppe": "werkzeug",
    "nr": 2,
-   "header": "medien/bilder/rubrik/mindhack.webp",
+   "header": "medien/bilder/k06/etappen-kopf.webp",
    "titel": "Etappe 2 · Testen",
    "bloecke": [
     {
@@ -324,7 +324,7 @@
   {
    "id": "mission",
    "rubrik": "mission",
-   "header": "medien/bilder/rubrik/mission-alltag.webp",
+   "header": "medien/bilder/k06/etappen-kopf.webp",
    "gruppe": "werkzeug",
    "nr": 3,
    "titel": "Etappe 3 · Sammeln – deine Mission Alltag",
@@ -390,7 +390,7 @@
    "rubrik": "mindhack",
    "gruppe": "werkzeug",
    "nr": 4,
-   "header": "medien/bilder/rubrik/mindhack.webp",
+   "header": "medien/bilder/k06/etappen-kopf.webp",
    "titel": "Etappe 4 · Verankern",
    "bloecke": [
     {
@@ -457,7 +457,7 @@
   {
    "id": "werkzeugkasten",
    "rubrik": "werkzeugkasten",
-   "header": "medien/bilder/rubrik/mindhack.webp",
+   "header": "medien/bilder/rubrik/zusatztool.webp",
    "icon": "schluessel",
    "titel": "Die drei Stühle: Innere Bilder für neue Überzeugungen",
    "bloecke": [
@@ -529,22 +529,15 @@
     {
      "typ": "absatz",
      "text": "**Für den akuten Moment:** Wird dein alter Satz plötzlich wieder laut, etwa vor einem wichtigen Gespräch oder nach einem Fehler, nutze den Abstand zu deinen Gedanken, den du aus Kapitel 4 kennst: die Pitching- oder die Einstein-Technik. Danach greifst du zu deinem neuen Satz oder deinem Wenn-dann-Plan."
-    }
-   ],
-   "lese": null
-  },
-  {
-   "id": "abschluss",
-   "rubrik": "abschluss",
-   "titel": "Und danach?",
-   "bloecke": [
+    },
     {
-     "typ": "absatz",
-     "text": "Ein umgeschriebener Satz ist ein guter Anfang. Vielleicht wartet auf deiner Liste schon der nächste. Der Weg ist derselbe, und mit jedem Satz geht er dir leichter von der Hand."
+     "typ": "ueberschrift",
+     "text": "Ausblick",
+     "icon": "wegweiser"
     },
     {
      "typ": "absatz",
-     "text": "Diese Übungen sind Impulse zur persönlichen Weiterentwicklung und ersetzen keine Therapie."
+     "text": "Ein umgeschriebener Satz ist ein guter Anfang. Vielleicht wartet auf deiner Liste schon der nächste. Der Weg ist derselbe, und mit jedem Satz geht er dir leichter von der Hand."
     }
    ],
    "lese": null
